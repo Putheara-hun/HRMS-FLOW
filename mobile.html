@@ -1036,6 +1036,105 @@
   .cal b.off, .cal b.mut{color:#9ba1ab}
   .f .ctl .ph{color:#767d88}
 
+
+  /* ═══════════════════════════════════════════════════════════════════
+     JOURNEYS — the screens as a path rather than a gallery
+
+     A screen on its own says what it holds; it does not say how anyone
+     reached it or what they do next. These lay the same screens out in
+     the order a person meets them, with the action on the connector,
+     so a gap in the thinking shows up as a node with nothing leading
+     into it.
+     ═══════════════════════════════════════════════════════════════════ */
+
+  .jrn{
+    background:rgba(255,255,255,.72);border:1px solid var(--hair);
+    border-radius:22px;padding:22px 24px 24px;margin-bottom:18px;
+    -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+    box-shadow:0 1px 2px rgba(17,28,58,.04), 0 10px 28px -18px rgba(17,28,58,.22);
+  }
+  .jrn > h4{
+    margin:0 0 4px;font-size:.74rem;font-weight:750;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--blue-deep);
+  }
+  .jrn > p{margin:0 0 18px;font-size:.88rem;line-height:1.6;color:var(--k3);max-width:74ch}
+  .jrn > p b{color:var(--k)}
+
+  .chain{display:flex;flex-wrap:wrap;align-items:stretch;row-gap:16px}
+
+  .fn{
+    flex:0 0 auto;width:154px;padding:13px 14px;border-radius:15px;
+    background:var(--g-sweep), var(--g-fill);
+    box-shadow:var(--g-lens), var(--g-drop);
+  }
+  .fn .t{font-size:.84rem;font-weight:720;letter-spacing:-.012em;color:var(--k);line-height:1.3}
+  .fn .s{margin-top:4px;font-size:.72rem;line-height:1.45;color:var(--k3)}
+
+  /* A decision, not a screen — drawn differently so the eye can tell the
+     two apart without reading. */
+  .fn.dec{
+    background:linear-gradient(140deg,rgba(18,174,188,.16),rgba(18,174,188,.07));
+    box-shadow:inset 0 0 0 1.4px rgba(11,126,142,.3);
+  }
+  .fn.dec .t{color:var(--sea-dark)}
+
+  /* The end of a path. */
+  .fn.end{
+    background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 46%), var(--ink-glass);
+    box-shadow:inset 0 1.4px .5px rgba(255,255,255,.4), 0 8px 20px -10px rgba(23,35,84,.5);
+  }
+  .fn.end .t{color:#fff}
+  .fn.end .s{color:rgba(255,255,255,.75)}
+
+  .lnk{
+    flex:0 0 auto;align-self:center;width:104px;padding:0 8px;
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+  }
+  .lnk .a{font-size:.68rem;font-weight:650;line-height:1.3;color:var(--blue-deep)}
+  .lnk .a.no{color:var(--k4)}
+  .lnk .ar{
+    position:relative;width:100%;height:2px;margin-top:6px;border-radius:2px;
+    background:linear-gradient(90deg,var(--blue),var(--sea));
+  }
+  .lnk .ar::after{
+    content:"";position:absolute;right:-1px;top:-4px;
+    border:5px solid transparent;border-left-color:var(--sea);
+  }
+
+  /* Two outcomes from one decision, stacked. The rail is what stops the eye
+     travelling right to the decision and then jumping back to the far-left
+     margin wondering what it is looking at. */
+  .fork{
+    display:flex;flex-direction:column;gap:11px;
+    margin:13px 0 2px;padding:13px 0 13px 20px;
+    border-left:2px dashed rgba(85,110,230,.32);
+  }
+  .fork .chain{row-gap:0}
+
+  /* A row that begins with a connector is carrying on from the row above,
+     not starting afresh. */
+  .chain > .lnk:first-child{position:relative}
+  .chain > .lnk:first-child::before{
+    content:"\21B3";position:absolute;left:-14px;top:2px;
+    font-size:.84rem;line-height:1;color:var(--k4);
+  }
+  .fork .chain > .lnk:first-child::before{content:none}
+
+  /* A path that loops back rather than moving on. */
+  .back{
+    flex:1 1 100%;margin-top:4px;padding:9px 13px;border-radius:12px;
+    background:rgba(85,110,230,.08);
+    font-size:.74rem;font-weight:600;color:var(--blue-deep);
+  }
+
+  @media (max-width:760px){
+    .chain{flex-direction:column;align-items:stretch}
+    .fn{width:auto}
+    .lnk{width:auto;align-self:stretch;flex-direction:row;gap:9px;padding:7px 0 7px 14px;justify-content:flex-start}
+    .lnk .ar{width:2px;height:16px;margin-top:0;background:linear-gradient(180deg,var(--blue),var(--sea))}
+    .lnk .ar::after{right:-4px;top:auto;bottom:-1px;border:5px solid transparent;border-top-color:var(--sea);border-left-color:transparent}
+  }
+
   /* ═══════════════════════════════════════════════════════════════════
      TYPE & LAYOUT FIX
 
@@ -1204,6 +1303,142 @@
                 background:var(--g-sweep), rgba(255,255,255,.88);
                 -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
                 box-shadow:var(--g-lens), var(--g-drop)}
+
+
+  /* ═══════════════════════════════════════════════════════════════════
+     COMPANY COLOUR DNA — blue · white · sea
+
+     The blue and the white are the product's own, lifted from
+     webui/src/assets/css/style.css so the mock and the app agree:
+       --sig-blue #556ee6 · --sig-blue-deep #3a5bd4 · --sig-white #f6f9fd
+     The sea is the one the app never named. It sits far enough round
+     the wheel from the blue to separate at a glance, close enough to
+     read as the same family.
+
+     The greys are the whole trick. None of them is neutral any more —
+     every one carries a little blue, which is what makes a palette
+     look designed rather than like a brand colour dropped on a grey
+     page. Red stays for late and overdue only: a signal, not a theme.
+     ═══════════════════════════════════════════════════════════════════ */
+
+  :root{
+    --blue:#556ee6; --blue-deep:#3a5bd4; --blue-dark:#2b3f9e; --blue-ink:#1d2a63;
+    --sea:#12aebc; --sea-deep:#0a7f8d; --sea-dark:#0b6b78;
+    --red:#ef4444;
+
+    /* the monochrome pass flattened these to black and grey, and anything
+       still drawing from them came out sooty — the big clock dial, the
+       face-scan ring. Put the hue back at the source. */
+    --brand:#3a5bd4; --brand2:#2b3f9e; --brand3:#12aebc;
+    --brand-soft:rgba(85,110,230,.14);
+    --ok:#0a7f8d; --ok-soft:rgba(18,174,188,.14);
+    --warn:#b4730c; --warn-soft:rgba(180,115,12,.14);
+    --bad:#ef4444; --bad-soft:rgba(239,68,68,.12);
+    --gold:#3a5bd4; --silver:#0a7f8d; --bronze:#5b6a93;
+
+    /* ink ramp, navy-tinted — all four pass on the page as well as on
+       white, with enough step left between k3 and k4 to read as rank */
+    --k:#111c3a; --k2:#33406b; --k3:#4d5673; --k4:#5f6986;
+
+    --page:#e9eff8; --page2:#f6f9fd;
+    --hair:rgba(17,28,58,.09);
+
+    --ink-glass:rgba(23,35,84,.88);
+    --ink-glass-soft:rgba(23,35,84,.74);
+
+    /* the podium reads as a ramp, not three unrelated metals. All three
+       are deep enough to carry the white rank number and time under it */
+    --rank1:#3a5bd4; --rank2:#0a7f8d; --rank3:#5b6a93;
+  }
+
+  /* ── the page carries the faintest wash of the brand ── */
+  body::before{
+    background:
+      radial-gradient(40rem 28rem at 10% 0%,  rgba(255,255,255,.95), transparent 64%),
+      radial-gradient(36rem 26rem at 92% 6%,  rgba(213,228,250,.75), transparent 64%),
+      radial-gradient(44rem 30rem at 72% 78%, rgba(206,238,241,.6),  transparent 66%),
+      radial-gradient(38rem 28rem at 14% 92%, rgba(222,232,250,.7),  transparent 64%);
+  }
+  body::after{
+    background-image:linear-gradient(rgba(17,28,58,.035) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(17,28,58,.035) 1px,transparent 1px);
+  }
+  header h1{color:var(--k)}
+  h2 .n{background:linear-gradient(135deg,var(--blue-deep),var(--blue-dark));
+         box-shadow:0 6px 16px -6px rgba(42,58,122,.55)}
+  header a:hover{color:var(--blue-deep);border-bottom-color:var(--blue-deep)}
+  nav a:hover{color:var(--blue-deep);background:rgba(85,110,230,.09)}
+  .note{border-left-color:var(--blue-deep)}
+  code{background:rgba(85,110,230,.1);color:var(--blue-ink)}
+
+  /* ── the handset ── */
+  .phone{
+    background:linear-gradient(150deg,#e2e8f2 0%,#b4bed2 22%,#232c4b 52%,#434e73 78%,#d6dde9 100%);
+  }
+  .screen{
+    background:
+      radial-gradient(52% 34% at 14% 2%,   rgba(255,255,255,1),    transparent 68%),
+      radial-gradient(46% 30% at 94% 8%,   rgba(226,236,252,.95),  transparent 68%),
+      radial-gradient(54% 36% at 80% 96%,  rgba(214,240,243,.85),  transparent 68%),
+      radial-gradient(44% 30% at 2% 70%,   rgba(232,239,251,.85),  transparent 68%),
+      linear-gradient(168deg,#f5f8fc 0%,#e7edf7 54%,#eef2f9 100%);
+  }
+  .canvas{
+    background:
+      radial-gradient(52% 34% at 12% 2%,  rgba(255,255,255,1),   transparent 68%),
+      radial-gradient(46% 30% at 94% 8%,  rgba(226,236,252,.95), transparent 68%),
+      radial-gradient(54% 36% at 80% 96%, rgba(214,240,243,.85), transparent 68%),
+      linear-gradient(168deg,#f6f9fd,#e7edf7);
+  }
+
+  /* ── the one place both accents appear together ── */
+  .hero, .mgrbar{
+    background:
+      linear-gradient(140deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.05) 34%,transparent 62%),
+      linear-gradient(132deg,#1d2a63 0%,#2f4a9e 48%,#0b6a77 100%);
+    box-shadow:inset 0 1.4px .5px rgba(255,255,255,.45), inset 0 -1px .5px rgba(255,255,255,.15),
+               0 14px 34px -14px rgba(23,35,84,.55);
+  }
+  /* the sea end of that gradient is lighter than the near-black it
+     replaced, so the faint label on top needs a little more weight */
+  .hero .lbl{color:rgba(255,255,255,.82)}
+  .btn, .btn.g, .fab, .meth div.on{
+    background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 46%),
+               linear-gradient(135deg,var(--blue-deep),var(--blue-dark));
+    box-shadow:inset 0 1.4px .5px rgba(255,255,255,.45), 0 10px 24px -10px rgba(42,58,122,.55);
+  }
+  .f.focus .ctl{box-shadow:var(--g-lens), 0 0 0 3.5px rgba(85,110,230,.26),
+                           0 10px 26px -10px rgba(23,35,84,.34)}
+  .tabs div.on{color:var(--blue-deep)}
+  .tabs div.on::before{background:var(--blue-deep);box-shadow:0 3px 12px rgba(58,91,212,.5)}
+  .slider .fill{background:linear-gradient(90deg,var(--blue-deep),var(--sea))}
+  .slider .knob{box-shadow:0 3px 10px rgba(23,35,84,.35), 0 0 0 2px var(--blue-deep)}
+
+  /* ── status: sea for good, blue for neutral, red kept for trouble ── */
+  .p-ok{background:var(--sea-dark);color:#fff;box-shadow:none}
+  .p-brand{background:rgba(85,110,230,.15);color:#2f43a8}
+  .p-warn{background:rgba(180,115,12,.14);color:#8a5806}
+  .p-bad{background:rgba(239,68,68,.12);color:#be2d2d;box-shadow:none}
+  .p-grey{background:rgba(17,28,58,.06);color:var(--k3)}
+
+  /* ── the board ── */
+  /* the camera overlays confirm in the sea, not in a stock phone green.
+     Brightened off --sea, because these sit on a near-black viewfinder */
+  .cam .beam{background:linear-gradient(90deg,transparent,#2fd0dd,transparent);
+             box-shadow:0 0 20px #2fd0dd}
+  .cam .face.ok{border-color:#2fd0dd;
+    box-shadow:0 0 34px -2px rgba(47,208,221,.8), inset 0 0 34px -10px rgba(47,208,221,.5)}
+  .cam .dots i{background:#2fd0dd;box-shadow:0 0 8px #2fd0dd}
+  .cam .liv b.on{background:#2fd0dd;box-shadow:0 0 10px rgba(47,208,221,.9)}
+
+  .podium .pod:nth-child(1) .base{background:var(--rank2) !important}
+  .podium .pod:nth-child(2) .base{background:var(--rank1) !important}
+  .podium .pod:nth-child(3) .base{background:var(--rank3) !important}
+  .pod .av{border-color:#fff}
+
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+    nav,header .counts span,table,.note{background:#fff}
+  }
 </style>
 </head>
 <body>
@@ -1211,15 +1446,16 @@
 <header>
   <div class="wrap">
     <h1>HRMS Mobile — Screen Design</h1>
-    <p>What the staff app should contain, drawn screen by screen. Twenty-two screens across
-       five areas, including the attendance leaderboard and the birthday board.</p>
+    <p>What the staff app should contain, drawn screen by screen — then joined into the paths
+       somebody actually walks. Thirty-four screens across five areas, including the failure
+       states, the attendance leaderboard and the birthday board.</p>
     <p style="margin-top:12px">
-      <a href="components.html">UI components</a> &nbsp;·&nbsp; <a href="index.html">← system map</a> &nbsp;·&nbsp;
+      <a href="components.html">UI components</a> &nbsp;·&nbsp; <a href="structure.html">project structure</a> &nbsp;·&nbsp; <a href="reports.html">report flow</a> &nbsp;·&nbsp; <a href="index.html">← system map</a> &nbsp;·&nbsp;
       <a href="flowchart.html">flowcharts</a> &nbsp;·&nbsp;
       <a href="erd.html">entity diagrams</a> &nbsp;·&nbsp;
       <a href="schema.html">field reference</a></p>
     <div class="counts">
-      <span>22 screens</span><span>5 tabs, one for everyone</span><span>Everyone + Manager</span>
+      <span>34 screens</span><span>4 journeys</span><span>5 tabs, one for everyone</span><span>Everyone + Manager</span>
     </div>
   </div>
 </header>
@@ -1229,6 +1465,7 @@
   <a href="#board">Leaderboard &amp; birthdays</a>
   <a href="#self">Self service</a>
   <a href="#mgr">For managers</a>
+  <a href="#flow">How it connects</a>
   <a href="#map">Screen map</a>
 </div></nav>
 
@@ -1450,8 +1687,7 @@
     <div class="unit">
       <div class="phone"><div class="notch"></div><div class="screen">
         <div class="sbar"><span>7:50</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
-        <div class="appbar"><div><h3>My badge</h3><div class="sub">For the guard to scan</div></div>
-          <div class="round">↻</div></div>
+        <div class="appbar"><div><h3>My badge</h3><div class="sub">For the guard to scan</div></div></div>
         <div class="body" style="align-items:center;gap:14px">
           <div class="card" style="width:100%;text-align:center;padding:18px">
             <div class="av l" style="background:linear-gradient(135deg,#0b0b0d,#2a2d33);margin:0 auto 9px;width:52px;height:52px">NR</div>
@@ -1461,12 +1697,11 @@
               <svg class="qr" data-qr="EMP-0001" width="150" height="150" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg>
             </div>
             <div class="row" style="justify-content:center;gap:5px;margin-top:11px">
-              <span class="pill p-ok">VALID</span><span class="pill p-grey">REFRESHES IN 48 s</span></div>
+              <span class="pill p-ok">VALID</span></div>
           </div>
           <div class="mt" style="text-align:center;padding:0 12px">
             The other way round — when the branch has a scanner at the door instead of a
             poster, the guard scans you.</div>
-          <button class="btn o">Show on lock screen</button>
         </div>
         <div class="tabs">
           <div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
@@ -1476,7 +1711,7 @@
           <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
         </div>
       </div></div>
-      <div class="cap"><b>My badge</b><span>A rotating personal QR for branches with a scanner at
+      <div class="cap"><b>My badge</b><span>Your personal QR, for branches with a scanner at
         the door rather than a poster on the wall. Same clock-in record either way.</span></div>
     </div>
 
@@ -1604,6 +1839,127 @@
         is planning leave around it.</span></div>
     </div>
 
+    <!-- OUT OF RANGE -->
+    <div class="unit">
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <div class="sbar"><span>7:58</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
+        <div class="appbar"><div><h3>Clock in</h3><div class="sub">Head Office · Shift 08:00–17:00</div></div></div>
+        <div class="body" style="gap:12px">
+          <div class="meth">
+            <div><i>⛶</i>Scan QR</div>
+            <div><i>☺</i>Face ID</div>
+            <div class="on"><i>◎</i>Tap</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px">
+            <div style="width:158px;height:158px;border-radius:50%;background:rgba(7,8,10,.07);
+                        display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(7,8,10,.12)">
+              <div style="text-align:center;color:var(--k3)">
+                <div style="font-size:1.7rem">📍</div>
+                <div style="font-size:.64rem;margin-top:4px">too far to tap</div>
+              </div>
+            </div>
+            <div class="card" style="width:100%">
+              <div class="row" style="margin-bottom:8px"><span style="font-size:.9rem">📍</span>
+                <div class="grow"><div class="nm">1.2 km from Head Office</div><div class="mt">Tap works within 40 m</div></div>
+                <span class="pill p-bad">OUT OF RANGE</span></div>
+              <div class="row"><span style="font-size:.9rem">⏰</span>
+                <div class="grow"><div class="nm">2 minutes early</div><div class="mt">Grace period 15 min</div></div>
+                <span class="pill p-ok">ON TIME</span></div>
+            </div>
+            <div class="mt" style="text-align:center;padding:0 8px">Scan the code at the door
+              instead, or ask your manager to record it for you.</div>
+          </div>
+          <button class="btn o">Scan the code instead</button>
+        </div>
+        <div class="tabs">
+          <div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
+          <div class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Board</div>
+          <div><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Requests</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
+        </div>
+      </div></div>
+      <div class="cap"><b>Out of range</b><span>The failure people actually hit. It says the real
+        distance and the allowed one, then offers the method that still works — a dead end here
+        is what sends somebody back to the wall scanner for good.</span></div>
+    </div>
+
+    <!-- OFFLINE / QUEUED -->
+    <div class="unit">
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <div class="sbar"><span>7:49</span><span class="ic">✈ <span class="bat"></span></span></div>
+        <div class="appbar"><div><h3>Clock in</h3><div class="sub">No connection</div></div></div>
+        <div class="body" style="gap:12px">
+          <div class="note" style="margin:0">Saved on this phone. It will reach the office by
+            itself the moment you have signal — you do not need to open the app again.</div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px">
+            <div style="width:158px;height:158px;border-radius:50%;
+                        background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 46%), var(--ink-glass-soft);
+                        display:grid;place-items:center;color:#fff">
+              <div style="text-align:center">
+                <div style="font-size:1.7rem">✓</div>
+                <div style="font-size:.95rem;font-weight:700;margin-top:3px">07:49</div>
+                <div style="font-size:.62rem;opacity:.85;margin-top:2px">saved on this phone</div>
+              </div>
+            </div>
+            <div class="card" style="width:100%">
+              <div class="row"><span style="font-size:.9rem">📶</span>
+                <div class="grow"><div class="nm">Waiting to send</div><div class="mt">1 clock-in queued</div></div>
+                <span class="pill p-warn">PENDING</span></div>
+            </div>
+          </div>
+          <div class="mt" style="text-align:center">The time stamped is the time you tapped, not
+            the time it arrives.</div>
+        </div>
+        <div class="tabs">
+          <div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
+          <div class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Board</div>
+          <div><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Requests</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
+        </div>
+      </div></div>
+      <div class="cap"><b>Offline — queued</b><span>Branches lose signal. The clock-in is accepted
+        on the phone and stamped with the moment it was tapped, so a bad connection never costs
+        somebody their attendance.</span></div>
+    </div>
+
+    <!-- CLOCKED OUT -->
+    <div class="unit">
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <div class="sbar"><span>17:06</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
+        <div class="appbar"><div><h3>Clocked out</h3><div class="sub">Wednesday, 8 October</div></div></div>
+        <div class="body" style="align-items:center;gap:14px">
+          <div class="hero" style="width:100%;text-align:center">
+            <div class="lbl">Day complete</div>
+            <div class="big">9h 14m</div>
+            <div class="sm">07:52 → 17:06 · Head Office</div>
+          </div>
+          <div class="card" style="width:100%">
+            <div class="kv"><span>Scheduled</span><b>8h 00m</b></div>
+            <div class="kv"><span>Break</span><b>1h 00m</b></div>
+            <div class="kv tot"><span>Overtime</span><b style="color:var(--brand)">1h 14m</b></div>
+          </div>
+          <div class="li row" style="width:100%"><div class="av s" style="background:#3a3d44">⏱</div>
+            <div class="grow"><div class="nm">Claim the overtime?</div>
+              <div class="mt">Needs your manager's approval</div></div>
+            <span class="chev">&#8250;</span></div>
+          <div class="mt" style="text-align:center;padding:0 12px">Overtime is never claimed for
+            you. Minutes past the shift are recorded either way.</div>
+        </div>
+        <div class="tabs">
+          <div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
+          <div class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Board</div>
+          <div><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Requests</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
+        </div>
+      </div></div>
+      <div class="cap"><b>Clocked out</b><span>Closes the day and shows the overtime it produced,
+        but makes claiming it a deliberate act. Auto-claiming is how an overtime budget quietly
+        runs away from a branch.</span></div>
+    </div>
+
   </div>
 </section>
 
@@ -1695,7 +2051,7 @@
             <div style="flex:1;text-align:center;font-size:.67rem;font-weight:600;padding:7px;color:var(--s-sub)">Attendance</div>
           </div>
 
-          <div class="card" style="background:linear-gradient(135deg,#2a2d33,#15b36b);color:#fff;border:0">
+          <div class="card" style="background:linear-gradient(135deg,#1d2a63,#0b7e8e);color:#fff;border:0">
             <div class="row">
               <div class="grow">
                 <div style="font-size:.62rem;text-transform:uppercase;letter-spacing:.09em;opacity:.85">Hours worked this month</div>
@@ -1776,8 +2132,8 @@
         </div>
       </div></div>
       <div class="cap"><b>Most hours worked</b><span>Total hours with overtime called out separately,
-        and a bar so the gap between people is visible. The amber card is the flip side &#8212; too
-        many hours is a problem to catch, not a prize.</span></div>
+        and a bar so the gap between people is visible. The card at the top is the flip side
+        &#8212; too many hours is a problem to catch, not a prize.</span></div>
     </div>
 
     <!-- MY PUNCTUALITY (private) -->
@@ -1884,7 +2240,7 @@
         <div class="sbar"><span>9:20</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
         <div class="appbar"><div><h3>Recognition</h3><div class="sub">Head Office</div></div><div class="round">🏅</div></div>
         <div class="body">
-          <div class="hero" style="background:linear-gradient(135deg,#2a2d33,#15b36b)">
+          <div class="hero" style="background:linear-gradient(135deg,#1d2a63,#0b7e8e)">
             <div class="lbl">Your points this year</div>
             <div class="big">340</div>
             <div class="sm">4 awards · 2nd in your department</div>
@@ -1919,6 +2275,42 @@
       </div></div>
       <div class="cap"><b>Recognition</b><span>The positive counterpart to the leaderboard. Anyone can
         give it, which is what keeps it from feeling like management theatre.</span></div>
+    </div>
+
+    <!-- EMPTY BOARD -->
+    <div class="unit">
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <div class="sbar"><span>9:02</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
+        <div class="appbar"><div><h3>Leaderboard</h3><div class="sub">October · Siem Reap</div></div>
+          <div class="round">⚙</div></div>
+        <div class="body">
+          <div class="seg">
+            <div class="on">Early birds</div><div>Hours</div><div>Attendance</div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+                      text-align:center;gap:11px;padding:0 18px">
+            <div style="width:74px;height:74px;border-radius:50%;background:rgba(7,8,10,.06);
+                        display:grid;place-items:center;font-size:1.7rem">🌅</div>
+            <div class="nm" style="font-size:1rem">Not enough days yet</div>
+            <div class="mt">A board needs five working days before it means anything. This
+              branch has two. Come back on Friday.</div>
+            <div class="card" style="width:100%;margin-top:4px">
+              <div class="kv"><span>Branch opened</span><b>6 Oct</b></div>
+              <div class="kv"><span>Days counted</span><b>2 of 5</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="tabs">
+          <div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</div>
+          <div class="on"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Board</div>
+          <div><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Requests</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
+        </div>
+      </div></div>
+      <div class="cap"><b>Empty board</b><span>A ranking of three people is a popularity contest,
+        not a measure. The board refuses to draw itself until there is enough behind it, and says
+        exactly when it will.</span></div>
     </div>
 
   </div>
@@ -2140,6 +2532,170 @@
       </div></div>
       <div class="cap"><b>Me</b><span>Everything the system already holds about you, in one place.
         The expiring certificate badge is the kind of nudge nobody gets today.</span></div>
+    </div>
+
+    <!-- REQUEST DETAIL -->
+    <div class="unit">
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <div class="sbar"><span>10:21</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
+        <div class="appbar"><div><h3>Annual leave</h3><div class="sub">LRQ-0041 · sent 6 Oct</div></div>
+          <div class="round">✕</div></div>
+        <div class="body">
+          <div class="card">
+            <div class="kv"><span>Dates</span><b>20 – 21 Oct</b></div>
+            <div class="kv"><span>Days</span><b>2</b></div>
+            <div class="kv"><span>Reason</span><b>Family event</b></div>
+            <div class="kv tot"><span>Balance after</span><b style="color:var(--brand)">7 days</b></div>
+          </div>
+
+          <div class="sechead">Where it is</div>
+          <div class="step"><i>✓</i><div class="grow"><div class="nm">You sent it</div>
+            <div class="mt">6 Oct · 10:04</div></div></div>
+          <div class="step"><i>✓</i><div class="grow"><div class="nm">Sok Kosal approved</div>
+            <div class="mt">6 Oct · 14:22 · "Fine, covered by Sen Sela"</div></div></div>
+          <div class="step"><i>⋯</i><div class="grow"><div class="nm">With HR</div>
+            <div class="mt">Waiting since 6 Oct</div></div></div>
+
+          <div class="mt" style="text-align:center;padding:0 10px">You can withdraw it until HR
+            decides. After that you would need to ask them.</div>
+          <button class="btn ghost">Withdraw request</button>
+        </div>
+        <div class="tabs">
+          <div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Board</div>
+          <div class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Requests</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
+        </div>
+      </div></div>
+      <div class="cap"><b>Request detail</b><span>"Where is it?" is the question the HR office
+        answers all day. The trail names who has it, since when, and what they said — and
+        withdrawing is offered only while it is still possible.</span></div>
+    </div>
+
+    <!-- PAYSLIP HISTORY -->
+    <div class="unit">
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <div class="sbar"><span>12:40</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
+        <div class="appbar"><div><h3>Payslips</h3><div class="sub">Last 12 months</div></div>
+          <div class="round">⤓</div></div>
+        <div class="body">
+          <div class="card" style="background:linear-gradient(135deg,#1d2a63,#0b7e8e);color:#fff;border:0">
+            <div style="font-size:.65rem;opacity:.8;letter-spacing:.08em">PAID THIS YEAR</div>
+            <div style="font-size:1.6rem;font-weight:800;letter-spacing:-.03em;margin:2px 0">2,847.50</div>
+            <div style="font-size:.7rem;opacity:.85">USD · 10 payslips</div>
+          </div>
+          <div class="sechead">2026</div>
+          <div class="li row"><div class="grow"><div class="nm">October</div>
+            <div class="mt">Paid 31 Oct · Bank</div></div>
+            <div style="text-align:right"><div class="nm">224.07</div>
+              <span class="pill p-ok">PAID</span></div></div>
+          <div class="li row"><div class="grow"><div class="nm">September</div>
+            <div class="mt">Paid 30 Sep · Bank</div></div>
+            <div style="text-align:right"><div class="nm">298.40</div>
+              <span class="pill p-ok">PAID</span></div></div>
+          <div class="li row"><div class="grow"><div class="nm">August</div>
+            <div class="mt">Paid 31 Aug · Cash</div></div>
+            <div style="text-align:right"><div class="nm">301.15</div>
+              <span class="pill p-ok">PAID</span></div></div>
+          <div class="li row"><div class="grow"><div class="nm">July</div>
+            <div class="mt">Paid 31 Jul · Cash</div></div>
+            <div style="text-align:right"><div class="nm">287.90</div>
+              <span class="pill p-ok">PAID</span></div></div>
+          <div class="mt" style="text-align:center">Tap any month for the full breakdown.</div>
+        </div>
+        <div class="tabs">
+          <div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Board</div>
+          <div class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Requests</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
+        </div>
+      </div></div>
+      <div class="cap"><b>Payslip history</b><span>A year in one list, with the method each month
+        was paid by. This is the screen a bank or a landlord asks for, which is why the download
+        sits in the bar rather than buried.</span></div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div class="unit">
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <div class="sbar"><span>8:11</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
+        <div class="appbar"><div><h3>Notifications</h3><div class="sub">3 new</div></div>
+          <div class="round">✓</div></div>
+        <div class="body">
+          <div class="sechead">Today</div>
+          <div class="li row"><div class="av s" style="background:#3a3d44">✓</div>
+            <div class="grow"><div class="nm">Your leave was approved</div>
+              <div class="mt">20 – 21 Oct · by Sok Kosal · 14:22</div></div>
+            <span class="pill p-brand">NEW</span></div>
+          <div class="li row"><div class="av s" style="background:#3a3d44">💵</div>
+            <div class="grow"><div class="nm">October payslip is ready</div>
+              <div class="mt">224.07 USD · paid to ACLEDA · 08:00</div></div>
+            <span class="pill p-brand">NEW</span></div>
+          <div class="li row"><div class="av s" style="background:#3a3d44">🎂</div>
+            <div class="grow"><div class="nm">2 birthdays today</div>
+              <div class="mt">Sok Thara, Un Dara · 07:00</div></div>
+            <span class="pill p-brand">NEW</span></div>
+          <div class="sechead">Earlier</div>
+          <div class="li row"><div class="av s" style="background:#3a3d44">⚠</div>
+            <div class="grow"><div class="nm">No clock-out recorded</div>
+              <div class="mt">Tuesday 7 Oct · tap to explain</div></div>
+            <span class="chev">&#8250;</span></div>
+          <div class="li row"><div class="av s" style="background:#3a3d44">📌</div>
+            <div class="grow"><div class="nm">Pchum Ben office hours</div>
+              <div class="mt">Noticeboard · 3 Oct</div></div>
+            <span class="chev">&#8250;</span></div>
+        </div>
+        <div class="tabs">
+          <div class="on"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Board</div>
+          <div><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Requests</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
+        </div>
+      </div></div>
+      <div class="cap"><b>Notifications</b><span>Every push the app sends, kept. The missing
+        clock-out is actionable rather than a dead message — that one line is what stops the
+        month-end chase.</span></div>
+    </div>
+
+    <!-- EDIT MY DETAILS -->
+    <div class="unit">
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <div class="sbar"><span>18:30</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
+        <div class="appbar"><div><h3>My details</h3></div><div class="round">✕</div></div>
+        <div class="body">
+          <div class="note" style="margin:0">Your name, position and salary are held by HR and
+            cannot be changed here. Everything below is yours to edit.</div>
+
+          <div class="sechead">Yours to change</div>
+          <div class="f"><div class="lab">Phone</div>
+            <div class="ctl"><span class="tx">012 345 671</span></div></div>
+          <div class="f"><div class="lab">Personal e-mail</div>
+            <div class="ctl"><span class="tx">ravy.nareth@gmail.com</span></div></div>
+          <div class="f"><div class="lab">Current address</div>
+            <div class="ctl"><span class="tx">Sangkat Boeung Keng Kang, Phnom Penh</span></div></div>
+          <div class="f"><div class="lab">Emergency contact</div>
+            <div class="ctl"><span class="tx">Nareth Sophea · 017 882 140</span></div></div>
+
+          <div class="sechead">Held by HR</div>
+          <div class="iosrow"><span class="rl">Employee code</span><span class="rv">EMP-0001</span></div>
+          <div class="iosrow"><span class="rl">Position</span><span class="rv">Credit Officer</span></div>
+          <div class="iosrow"><span class="rl">Bank account</span><span class="rv">ACLEDA ···6554</span></div>
+          <button class="btn">Save changes</button>
+        </div>
+        <div class="tabs">
+          <div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Board</div>
+          <div><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Requests</div>
+          <div class="on"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
+        </div>
+      </div></div>
+      <div class="cap"><b>Edit my details</b><span>Split down the middle: what you own and what HR
+        owns. Showing the locked fields rather than hiding them is what stops people ringing to
+        ask why their salary is not editable.</span></div>
     </div>
 
   </div>
@@ -2403,13 +2959,291 @@
         screen, not buried in settings.</span></div>
     </div>
 
+    <!-- APPROVE WITH COMMENT -->
+    <div class="unit">
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <div class="sbar"><span>14:20</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
+        <div class="appbar"><div><h3>Approve leave</h3><div class="sub">LRQ-0041</div></div>
+          <div class="round">✕</div></div>
+        <div class="body">
+          <div class="li row" style="margin:0"><div class="av" style="background:#3a3d44">NR</div>
+            <div class="grow"><div class="nm">Nareth Ravy</div>
+              <div class="mt">Credit Officer · EMP-0001</div></div></div>
+          <div class="card">
+            <div class="kv"><span>Annual leave</span><b>20 – 21 Oct</b></div>
+            <div class="kv"><span>Days</span><b>2</b></div>
+            <div class="kv"><span>Balance after</span><b>7</b></div>
+          </div>
+
+          <div class="sechead">Who else is off then</div>
+          <div class="li row"><div class="av s" style="background:#3a3d44">SS</div>
+            <div class="grow"><div class="nm">Sen Sela</div><div class="mt">21 Oct · half day</div></div>
+            <span class="pill p-warn">OVERLAPS</span></div>
+          <div class="card" style="background:var(--brand-soft);border:1px solid rgba(11,11,13,.14)">
+            <div class="kv"><span>On duty 20 Oct</span><b>4 of 5</b></div>
+            <div class="kv tot"><span>On duty 21 Oct</span><b style="color:var(--warn)">3 of 5</b></div>
+          </div>
+
+          <div class="f"><div class="lab">Note back (optional)</div>
+            <div class="ctl"><span class="tx">Fine, covered by Sen Sela</span></div></div>
+          <div class="row" style="gap:9px">
+            <button class="btn ghost grow">Reject</button>
+            <button class="btn grow">Approve</button>
+          </div>
+        </div>
+        <div class="tabs">
+          <div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Board</div>
+          <div class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Requests</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
+        </div>
+      </div></div>
+      <div class="cap"><b>Approve with cover</b><span>The decision a manager actually makes is not
+        "is this person owed leave" but "can the branch run that day". So the overlap and the
+        count on duty sit above the buttons, not in another screen.</span></div>
+    </div>
+
+    <!-- REJECT -->
+    <div class="unit">
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <div class="sbar"><span>14:21</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
+        <div class="appbar"><div><h3>Reject leave</h3><div class="sub">LRQ-0041 · Nareth Ravy</div></div>
+          <div class="round">✕</div></div>
+        <div class="body">
+          <div class="note" style="margin:0;border-left-color:var(--bad)">A rejection needs a
+            reason. It is the only thing the person will see, and it is what HR reads if they
+            appeal.</div>
+
+          <div class="sechead">Common reasons</div>
+          <div class="row" style="flex-wrap:wrap;gap:6px">
+            <span class="chip on">Branch too thin that day</span>
+            <span class="chip">Month-end close</span>
+            <span class="chip">Notice too short</span>
+            <span class="chip">Balance not enough</span>
+          </div>
+
+          <div class="f focus"><div class="lab">Reason</div>
+            <div class="ctl"><span class="tx">Only 3 of 5 on duty on the 21st — can you take
+              the 20th and the 27th instead?</span></div></div>
+
+          <div class="li row"><div class="av s" style="background:#3a3d44">↩</div>
+            <div class="grow"><div class="nm">Suggest other dates</div>
+              <div class="mt">Sends a proposal rather than a flat no</div></div>
+            <span class="sw on"></span></div>
+
+          <button class="btn r">Send rejection</button>
+          <div class="mt" style="text-align:center">Nareth gets this as a notification within a
+            minute.</div>
+        </div>
+        <div class="tabs">
+          <div><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Board</div>
+          <div class="on"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Requests</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
+        </div>
+      </div></div>
+      <div class="cap"><b>Reject — reason required</b><span>A bare "rejected" is what makes staff
+        stop using a system and go back to asking in person. The reason is mandatory, the common
+        ones are one tap, and a counter-offer is the default.</span></div>
+    </div>
+
+    <!-- TEAM MEMBER DETAIL -->
+    <div class="unit">
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <div class="sbar"><span>9:34</span><span class="ic">▮▮▮ <span class="bat"></span></span></div>
+        <div class="appbar"><div><h3>Sok Thara</h3><div class="sub">Teller · EMP-0002</div></div>
+          <div class="av" style="background:#3a3d44">ST</div></div>
+        <div class="body">
+          <div class="row" style="gap:9px">
+            <button class="btn o grow" style="padding:9px">Call</button>
+            <button class="btn o grow" style="padding:9px">Message</button>
+          </div>
+
+          <div class="sechead">This month</div>
+          <div class="card" style="display:flex;justify-content:space-around;text-align:center">
+            <div><div style="font-size:1.1rem;font-weight:700">7</div><div class="mt">Present</div></div>
+            <div><div style="font-size:1.1rem;font-weight:700;color:var(--warn)">7</div><div class="mt">Absent</div></div>
+            <div><div style="font-size:1.1rem;font-weight:700">0</div><div class="mt">Late</div></div>
+          </div>
+
+          <div class="note" style="margin:0;border-left-color:var(--warn)">Seven absences with no
+            request against them. Worth a conversation before it becomes a payroll deduction.</div>
+
+          <div class="sechead">Recent days</div>
+          <div class="li row"><div class="grow"><div class="nm">Fri 10 Oct</div>
+            <div class="mt">No scan</div></div><span class="pill p-bad">ABSENT</span></div>
+          <div class="li row"><div class="grow"><div class="nm">Thu 9 Oct</div>
+            <div class="mt">07:58 → 17:02</div></div><span class="pill p-ok">PRESENT</span></div>
+          <div class="li row"><div class="grow"><div class="nm">Wed 8 Oct</div>
+            <div class="mt">No scan</div></div><span class="pill p-bad">ABSENT</span></div>
+
+          <button class="btn ghost">Record attendance for Thara</button>
+        </div>
+        <div class="tabs">
+          <div class="on"><svg viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z"/></svg>Home</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Time</div>
+          <div><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Board</div>
+          <div><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Requests</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</div>
+        </div>
+      </div></div>
+      <div class="cap"><b>Team member</b><span>Reached from the exceptions on Team today. The
+        pattern is stated in words, not left for the manager to infer from a grid — and the way
+        to fix a missed scan is on the same screen.</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<section id="flow">
+  <h2><span class="n">05</span> How the screens connect</h2>
+  <p class="lede">The same screens again, in the order somebody actually meets them. A gallery
+     hides the joins — it is only when the paths are drawn that you can see whether a screen has
+     a way in, a way on, and somewhere to go when it fails.</p>
+
+  <div class="jrn">
+    <h4>Journey 1 · Clocking in, every morning</h4>
+    <p>The path the whole app is judged on. It has to end in a confirmation in <b>one tap</b> from
+       opening — and every branch of it has to end somewhere, including the ones that go wrong.</p>
+
+    <div class="chain">
+      <div class="fn"><div class="t">Home</div><div class="s">Clock state at the top</div></div>
+      <div class="lnk"><span class="a">tap Clock in</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">Clock in — Tap</div><div class="s">Shows range and lateness first</div></div>
+      <div class="lnk"><span class="a">tap the dial</span><span class="ar"></span></div>
+      <div class="fn dec"><div class="t">Within 40 m?</div><div class="s">Checked once, at the tap</div></div>
+    </div>
+
+    <div class="fork">
+      <div class="chain">
+        <div class="lnk"><span class="a">yes</span><span class="ar"></span></div>
+        <div class="fn end"><div class="t">Clocked in</div><div class="s">Time, branch, method</div></div>
+        <div class="lnk"><span class="a">after 3 s</span><span class="ar"></span></div>
+        <div class="fn"><div class="t">Home</div><div class="s">Now showing "You clocked in"</div></div>
+      </div>
+      <div class="chain">
+        <div class="lnk"><span class="a no">no</span><span class="ar"></span></div>
+        <div class="fn"><div class="t">Out of range</div><div class="s">States the real distance</div></div>
+        <div class="lnk"><span class="a">scan instead</span><span class="ar"></span></div>
+        <div class="fn"><div class="t">Scan QR</div><div class="s">Code on the wall</div></div>
+        <div class="lnk"><span class="a">or no camera</span><span class="ar"></span></div>
+        <div class="fn"><div class="t">Face ID</div><div class="s">Nothing needed on the wall</div></div>
+      </div>
+    </div>
+
+    <div class="back">No signal at any point → <b>Offline — queued</b>, stamped with the moment
+      it was tapped, and it sends itself later.</div>
+  </div>
+
+  <div class="jrn">
+    <h4>Journey 2 · Asking for leave, and finding out</h4>
+    <p>Two people, days apart. The thing that kills a leave system is the silence in the middle —
+       so every wait in this path has a screen that says who is holding it.</p>
+
+    <div class="chain">
+      <div class="fn"><div class="t">Home</div><div class="s">Quick action · Leave</div></div>
+      <div class="lnk"><span class="a">tap Leave</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">Leave</div><div class="s">Balance, then history</div></div>
+      <div class="lnk"><span class="a">tap New</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">New request</div><div class="s">Balance after, before you send</div></div>
+      <div class="lnk"><span class="a">submit</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">Request detail</div><div class="s">Sitting with the manager</div></div>
+    </div>
+
+    <div class="back">The manager's half of the same story ↓</div>
+
+    <div class="chain">
+      <div class="fn"><div class="t">Requests · Operation</div><div class="s">What needs me</div></div>
+      <div class="lnk"><span class="a">tap the row</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">Approve with cover</div><div class="s">Who else is off that day</div></div>
+      <div class="lnk"><span class="a">enough on duty?</span><span class="ar"></span></div>
+      <div class="fn dec"><div class="t">Approve or reject</div><div class="s">A reason is required either way</div></div>
+    </div>
+
+    <div class="fork">
+      <div class="chain">
+        <div class="lnk"><span class="a">approve</span><span class="ar"></span></div>
+        <div class="fn"><div class="t">Notifications</div><div class="s">Reaches Ravy in a minute</div></div>
+        <div class="lnk"><span class="a">tap it</span><span class="ar"></span></div>
+        <div class="fn end"><div class="t">Request detail</div><div class="s">Trail shows who, when, what they said</div></div>
+      </div>
+      <div class="chain">
+        <div class="lnk"><span class="a no">reject</span><span class="ar"></span></div>
+        <div class="fn"><div class="t">Reject — reason</div><div class="s">Counter-offer on by default</div></div>
+        <div class="lnk"><span class="a">suggest dates</span><span class="ar"></span></div>
+        <div class="fn"><div class="t">New request</div><div class="s">Pre-filled with the offer</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="jrn">
+    <h4>Journey 3 · A missed scan becomes a deduction</h4>
+    <p>The path nobody designs, and the one that generates the arguments. It starts with an
+       absence the person may not know about and has to reach a correction <b>before</b> payroll
+       closes — which is why the nudge goes out the next morning, not at month end.</p>
+
+    <div class="chain">
+      <div class="fn dec"><div class="t">No scan yesterday</div><div class="s">Found overnight</div></div>
+      <div class="lnk"><span class="a">push, 08:00</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">Notifications</div><div class="s">"No clock-out recorded"</div></div>
+      <div class="lnk"><span class="a">tap to explain</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">New request</div><div class="s">Forgot-to-scan, date pre-filled</div></div>
+      <div class="lnk"><span class="a">submit</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">Requests · Operation</div><div class="s">Manager sees it</div></div>
+    </div>
+
+    <div class="chain">
+      <div class="lnk"><span class="a">approve</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">My attendance</div><div class="s">Day flips to present</div></div>
+      <div class="lnk"><span class="a">payroll recalculates</span><span class="ar"></span></div>
+      <div class="fn end"><div class="t">Payslip</div><div class="s">No deduction</div></div>
+    </div>
+
+    <div class="back">Nobody acts → the day stays absent, and <b>Team member</b> surfaces the
+      pattern to the manager before it becomes a payroll argument.</div>
+  </div>
+
+  <div class="jrn">
+    <h4>Journey 4 · A manager's morning</h4>
+    <p>A manager is a member of staff first. The mode switch is the only thing that separates the
+       two jobs, and it lives on <b>Me</b> so it is never half-on.</p>
+
+    <div class="chain">
+      <div class="fn"><div class="t">Sign in</div><div class="s">Employee code, then fingerprint</div></div>
+      <div class="lnk"><span class="a">opens on</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">Home</div><div class="s">Staff mode — clocks in like anyone</div></div>
+      <div class="lnk"><span class="a">Me · switch</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">Me · mode dropdown</div><div class="s">Staff ⇄ Operation</div></div>
+      <div class="lnk"><span class="a">Operation</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">Home · Operation</div><div class="s">Same five tabs, team data</div></div>
+    </div>
+
+    <div class="chain">
+      <div class="lnk"><span class="a">tap an exception</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">Team today</div><div class="s">No-scans and late, first</div></div>
+      <div class="lnk"><span class="a">tap a person</span><span class="ar"></span></div>
+      <div class="fn"><div class="t">Team member</div><div class="s">Pattern stated in words</div></div>
+      <div class="lnk"><span class="a">record for them</span><span class="ar"></span></div>
+      <div class="fn end"><div class="t">Attendance fixed</div><div class="s">Logged as a manager entry</div></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>What the drawing is for.</b> Every screen in sections 01–04 appears in at least one path
+    above, and every path ends in a dark node — a confirmation, a corrected record, a payslip.
+    A screen that could not be placed in a path is a screen nobody can reach, and a path that
+    runs out without a dark node is a dead end somebody will hit on a Monday morning. Both are
+    cheaper to find here than in the build.
   </div>
 </section>
 
 <!-- ═══════════════════════════════════════ -->
 <section id="map">
-  <h2><span class="n">05</span> The screen map</h2>
-  <p class="lede">Twenty-two screens behind five tabs. Everything a member of staff can reach in
+  <h2><span class="n">06</span> The screen map</h2>
+  <p class="lede">Thirty-three screens behind five tabs, plus the sign-in that precedes them. Everything a member of staff can reach in
      at most two taps from opening the app.</p>
 
   <div class="note" style="border-left-color:var(--ok);background:linear-gradient(100deg,rgba(16,185,129,.16),rgba(34,211,238,.07))">
@@ -2425,32 +3259,45 @@
   <table>
     <thead><tr><th style="width:13%">Tab</th><th style="width:24%">Screen</th><th>What it is for</th><th style="width:12%">Who sees it</th></tr></thead>
     <tbody>
-      <tr><td rowspan="3"><b>Home</b></td><td>Home / Today</td><td>Clock state, four quick actions, today's birthdays and the next holiday</td><td>Everyone</td></tr>
+      <tr><td rowspan="5"><b>Home</b></td><td>Home / Today</td><td>Clock state, four quick actions, today's birthdays and the next holiday</td><td>Everyone</td></tr>
       <tr><td>Home &#183; Operation</td><td>Same tab switched to Team: roll call and what needs you</td><td>Managers</td></tr>
       <tr><td>Noticeboard</td><td>Announcements, pinned and urgent first</td><td>Everyone</td></tr>
+      <tr><td>Notifications</td><td>Every push the app has sent, kept — the missing scan is actionable</td><td>Everyone</td></tr>
+      <tr><td>Team member</td><td>One person's month, the pattern in words, and a way to fix a scan</td><td>Managers</td></tr>
 
-      <tr><td rowspan="8"><b>Time</b></td><td>Clock in — Tap</td><td>One tap, with location and lateness shown before you commit</td><td>Everyone</td></tr>
+      <tr><td rowspan="11"><b>Time</b></td><td>Clock in — Tap</td><td>One tap, with location and lateness shown before you commit</td><td>Everyone</td></tr>
       <tr><td>Clock in — Scan QR</td><td>Camera on the rotating code at the entrance</td><td>Everyone</td></tr>
       <tr><td>Clock in — Face ID</td><td>Matched to the staff photo, with a blink for liveness</td><td>Everyone</td></tr>
+      <tr><td>Out of range</td><td>Too far to tap: the real distance, and the method that still works</td><td>Everyone</td></tr>
+      <tr><td>Offline — queued</td><td>Accepted on the phone, stamped at the tap, sends itself later</td><td>Everyone</td></tr>
       <tr><td>Clocked in</td><td>Confirmation naming the time, branch and method used</td><td>Everyone</td></tr>
-      <tr><td>My badge</td><td>Your own rotating QR, for a guard with a scanner</td><td>Everyone</td></tr>
+      <tr><td>Clocked out</td><td>Closes the day and offers the overtime as a deliberate claim</td><td>Everyone</td></tr>
+      <tr><td>My badge</td><td>Your own QR, for a guard with a scanner</td><td>Everyone</td></tr>
       <tr><td>My attendance</td><td>The month as a calendar, then day detail</td><td>Everyone</td></tr>
       <tr><td>Public holidays</td><td>Next one with a countdown, then the whole year</td><td>Everyone</td></tr>
       <tr><td>Attendance &#183; Operation</td><td>Same tab switched to Team: who is in, late, on leave, not scanned</td><td>Managers</td></tr>
 
-      <tr><td rowspan="4"><b>Board</b></td><td>Early birds</td><td>Public ranking by average clock-in time</td><td>Everyone</td></tr>
+      <tr><td rowspan="5"><b>Board</b></td><td>Early birds</td><td>Public ranking by average clock-in time</td><td>Everyone</td></tr>
       <tr><td>Most hours worked</td><td>Total hours and overtime, with an over-limit warning</td><td>Everyone</td></tr>
       <tr><td>My punctuality</td><td>Your own lateness, privately, and the route to an excuse</td><td>You + your manager</td></tr>
       <tr><td>Birthdays</td><td>Today, this month, and work anniversaries</td><td>Everyone</td></tr>
+      <tr><td>Empty board</td><td>Refuses to rank until there are enough days, and says when</td><td>Everyone</td></tr>
 
-      <tr><td rowspan="4"><b>Requests</b></td><td>Leave</td><td>Balance, history, and where each request is sitting</td><td>Everyone</td></tr>
+      <tr><td rowspan="8"><b>Requests</b></td><td>Leave</td><td>Balance, history, and where each request is sitting</td><td>Everyone</td></tr>
       <tr><td>New request</td><td>Leave, overtime, late excuse, asset — one form shape</td><td>Everyone</td></tr>
+      <tr><td>Request detail</td><td>Who is holding it, since when, what they said — and withdraw</td><td>Everyone</td></tr>
       <tr><td>Payslip</td><td>Net pay first, then the breakdown</td><td>Everyone</td></tr>
+      <tr><td>Payslip history</td><td>Twelve months, with how each was paid; the download a bank asks for</td><td>Everyone</td></tr>
       <tr><td>Requests &#183; Operation</td><td>Same tab switched to Team: approve or reject from the list</td><td>Managers</td></tr>
+      <tr><td>Approve with cover</td><td>Who else is off that day and how many are left on duty</td><td>Managers</td></tr>
+      <tr><td>Reject — reason</td><td>Reason mandatory, common ones one tap, counter-offer by default</td><td>Managers</td></tr>
 
-      <tr><td rowspan="3"><b>Me</b></td><td>Profile</td><td>Contract, training, certificates, assets, family</td><td>Everyone</td></tr>
+      <tr><td rowspan="4"><b>Me</b></td><td>Profile</td><td>Contract, training, certificates, assets, family</td><td>Everyone</td></tr>
+      <tr><td>Edit my details</td><td>What you own and what HR owns, split down the middle</td><td>Everyone</td></tr>
       <tr><td>Recognition</td><td>Points, awards received, and giving one</td><td>Everyone</td></tr>
       <tr><td>Me &#183; mode dropdown</td><td>Where Staff / Operation is chosen for the whole app</td><td>Managers</td></tr>
+
+      <tr><td><b>No tab</b></td><td>Sign in</td><td>Employee code and fingerprint — the only screen outside the five tabs</td><td>Everyone</td></tr>
     </tbody>
   </table>
 
@@ -2464,8 +3311,8 @@
 
 </div>
 
-<footer><div class="wrap">Screen design only — no data wiring. Twenty-two screens, five tabs,
-  two roles. Names shown are from the test data.</div></footer>
+<footer><div class="wrap">Screen design only — no data wiring. Thirty-four screens, four
+  journeys, five tabs, two roles. Names shown are from the test data.</div></footer>
 
 <script>
 /* Draws a QR-looking block pattern — finder squares in three corners, timing

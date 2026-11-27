@@ -111,12 +111,12 @@
 <header>
   <div class="wrap">
     <h1>HRMS — Process Flowcharts</h1>
-    <p>The four processes with real decisions in them, drawn in standard flowchart notation:
+    <p>The processes with real decisions in them, drawn in standard flowchart notation:
        a rectangle is something the system does, a diamond is a question with branches, a
        stadium starts or ends the run.</p>
     <p style="margin-top:12px">
       <a href="index.html">← system map</a> &nbsp;·&nbsp;
-      <a href="erd.html">entity diagrams</a> &nbsp;·&nbsp; <a href="schema.html">field &amp; join reference →</a> &nbsp;·&nbsp; <a href="mobile.html">mobile app</a> &nbsp;·&nbsp; <a href="components.html">UI components</a></p>
+      <a href="erd.html">entity diagrams</a> &nbsp;·&nbsp; <a href="schema.html">field &amp; join reference →</a> &nbsp;·&nbsp; <a href="mobile.html">mobile app</a> &nbsp;·&nbsp; <a href="components.html">UI components</a> &nbsp;·&nbsp; <a href="structure.html">project structure</a> &nbsp;·&nbsp; <a href="reports.html">report flow</a></p>
   </div>
 </header>
 
@@ -127,6 +127,9 @@
     <a href="#attend">Attendance per day</a>
     <a href="#payroll">Payroll run</a>
     <a href="#hire">Requisition to hire</a>
+    <a href="#qrscan">QR scan</a>
+    <a href="#forgot">Forgot to scan</a>
+    <a href="#report">Running a report</a>
   </div>
 </nav>
 
@@ -708,6 +711,284 @@
 
 <!-- ══════════════════════════════════════════════ -->
 
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="qrscan">
+  <h2><span class="n">05</span> Scanning in with the branch QR</h2>
+  <p class="lede">Every branch has a QR poster (the <b>Attendance QR by Branch</b> report). The QR holds the branch and
+     where it is; the phone compares that place with its own location, and the scan only counts within 100 m.</p>
+
+  <div class="panel scroll w720">
+    <svg viewBox="0 0 840 1080" role="img"
+         aria-label="Flowchart of scanning in or out with the branch QR code, from the poster to the attendance row">
+      <defs>
+        <marker id="a5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+        <marker id="a5y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--yes)"/></marker>
+        <marker id="a5n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--no)"/></marker>
+      </defs>
+
+      <text class="mono" x="14" y="20">EMPLOYEE'S PHONE</text>
+      <line x1="10" y1="452" x2="830" y2="452" style="stroke:var(--line);stroke-dasharray:5 5"/>
+      <text class="mono" x="14" y="470">API · DATABASE</text>
+
+      <rect class="term" x="190" y="30" width="230" height="44" rx="22"/>
+      <text class="t" x="305" y="58" text-anchor="middle">Employee arrives at the branch</text>
+      <path class="flow" d="M305,74 V110" marker-end="url(#a5)"/>
+
+      <polygon class="data" points="198,110 434,110 412,172 176,172"/>
+      <text class="t" x="305" y="133" text-anchor="middle">Scan the QR on the branch poster</text>
+      <text class="mono" x="305" y="150" text-anchor="middle">{ BR_ID, BR_CODE, LAT, LNG }</text>
+      <text class="tiny" x="305" y="164" text-anchor="middle">HR.F_GET_QR_CONTENT</text>
+      <path class="flow" d="M305,172 V202" marker-end="url(#a5)"/>
+
+      <rect class="proc" x="178" y="202" width="254" height="50" rx="5"/>
+      <text class="t" x="305" y="223" text-anchor="middle">Read the phone's location</text>
+      <text class="s" x="305" y="240" text-anchor="middle">GPS on - step 1 on the poster</text>
+      <path class="flow" d="M305,252 V282" marker-end="url(#a5)"/>
+
+      <rect class="proc" x="178" y="282" width="254" height="50" rx="5"/>
+      <text class="t" x="305" y="303" text-anchor="middle">Work out the distance</text>
+      <text class="s" x="305" y="320" text-anchor="middle">branch LAT / LNG to the phone, in metres</text>
+      <path class="flow" d="M305,332 V362" marker-end="url(#a5)"/>
+
+      <polygon class="data" points="180,362 452,362 430,426 158,426"/>
+      <text class="t" x="305" y="385" text-anchor="middle">Send the scan</text>
+      <text class="mono" x="305" y="401" text-anchor="middle">POST /api/clocklog/b4insert</text>
+      <text class="tiny" x="305" y="416" text-anchor="middle">BR_ID · CHECK_TYPE 0 in / 1 out · CHECK_LOC = metres</text>
+      <path class="flow" d="M305,426 V486" marker-end="url(#a5)"/>
+
+      <polygon class="dec" points="305,486 445,536 305,586 165,536"/>
+      <text class="t" x="305" y="532" text-anchor="middle">Within 100 m</text>
+      <text class="t" x="305" y="547" text-anchor="middle">of the branch?</text>
+      <path class="flow-n" d="M445,536 H560" marker-end="url(#a5n)"/>
+      <text class="no" x="500" y="528" text-anchor="middle">No</text>
+      <rect class="term" x="560" y="514" width="250" height="44" rx="22" style="stroke:var(--no)"/>
+      <text class="t" x="685" y="533" text-anchor="middle">Scan refused</text>
+      <text class="tiny" x="685" y="548" text-anchor="middle">"Invalid Location N maters away from office!"</text>
+      <text class="mono" x="685" y="574" text-anchor="middle">ATT.SP_CLOCK_LOG_B4INSERT</text>
+
+      <text class="yes" x="320" y="604">Yes</text>
+      <path class="flow-y" d="M305,586 V622" marker-end="url(#a5y)"/>
+
+      <polygon class="dec" points="305,622 445,672 305,722 165,672"/>
+      <text class="t" x="305" y="668" text-anchor="middle">Employee, branch</text>
+      <text class="t" x="305" y="683" text-anchor="middle">and shift known?</text>
+      <path class="flow-n" d="M445,672 H560" marker-end="url(#a5n)"/>
+      <text class="no" x="500" y="664" text-anchor="middle">No</text>
+      <rect class="term" x="560" y="650" width="250" height="44" rx="22" style="stroke:var(--no)"/>
+      <text class="t" x="685" y="669" text-anchor="middle">Scan refused</text>
+      <text class="tiny" x="685" y="684" text-anchor="middle">employee / user / branch / shift not found</text>
+
+      <text class="yes" x="320" y="740">Yes</text>
+      <path class="flow-y" d="M305,722 V758" marker-end="url(#a5y)"/>
+
+      <path class="db" d="M178,768 a127,10 0 0,1 254,0 v42 a127,10 0 0,1 -254,0 z"/>
+      <ellipse class="db" cx="305" cy="768" rx="127" ry="10"/>
+      <text class="t" x="305" y="797" text-anchor="middle">Save the scan</text>
+      <text class="mono" x="305" y="813" text-anchor="middle">ATT.CLOCK_LOG · /api/clocklog/insert</text>
+      <path class="flow" d="M305,820 V856" marker-end="url(#a5)"/>
+
+      <polygon class="dec" points="305,856 425,900 305,944 185,900"/>
+      <text class="t" x="305" y="896" text-anchor="middle">Work the day</text>
+      <text class="t" x="305" y="911" text-anchor="middle">out now?</text>
+      <text class="tiny" x="178" y="904" text-anchor="end">AUTOCAL = YES</text>
+      <path class="flow-y" d="M425,900 H560" marker-end="url(#a5y)"/>
+      <text class="yes" x="490" y="892" text-anchor="middle">Yes</text>
+      <rect class="sub" x="560" y="876" width="250" height="50" rx="4"/>
+      <line x1="569" y1="876" x2="569" y2="926" style="stroke:var(--sub);stroke-width:1.8"/>
+      <line x1="801" y1="876" x2="801" y2="926" style="stroke:var(--sub);stroke-width:1.8"/>
+      <text class="t" x="685" y="897" text-anchor="middle">Attendance for the day again</text>
+      <text class="mono" x="685" y="914" text-anchor="middle">ATT.SP_ATTENDANCE_CAL → ATTENDANCE</text>
+      <path class="flow" d="M685,926 V1022 H420" marker-end="url(#a5)"/>
+
+      <text class="no" x="320" y="976">No</text>
+      <path class="flow-n" d="M305,944 V1000" marker-end="url(#a5n)"/>
+      <rect class="term" x="190" y="1000" width="230" height="44" rx="22" style="stroke:var(--yes)"/>
+      <text class="t" x="305" y="1027" text-anchor="middle">Scan on record</text>
+      <text class="tiny" x="470" y="1062">AUTOMSG = YES also sends the late / early message (ATT.SP_SENDMSG_LATEARLY)</text>
+    </svg>
+  </div>
+  <p class="note"><b>Who measures the distance.</b> The phone works it out and sends the number (<code>CHECK_LOC</code>);
+     the database only refuses a number over 100. The branch's place comes from the map on the Branch screen
+     (<code>CMF.BRANCH.BR_LOC</code>) - a branch without one gets no QR on its poster.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="forgot">
+  <h2><span class="n">06</span> Forgot to scan - the request</h2>
+  <p class="lede">An employee who forgot to scan in or out asks for the time to be added. It goes up the same approval
+     chain as every request: submit, recommend, approve. Each step is kept in its history table.</p>
+
+  <div class="panel scroll w720">
+    <svg viewBox="0 0 840 1180" role="img"
+         aria-label="Flowchart of a forgotten scan request from the employee through the manager to HR">
+      <defs>
+        <marker id="a6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+        <marker id="a6y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--yes)"/></marker>
+        <marker id="a6n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--no)"/></marker>
+      </defs>
+
+      <text class="mono" x="14" y="20">EMPLOYEE</text>
+      <line x1="10" y1="500" x2="830" y2="500" style="stroke:var(--line);stroke-dasharray:5 5"/>
+      <text class="mono" x="14" y="518">LINE MANAGER</text>
+      <line x1="10" y1="760" x2="830" y2="760" style="stroke:var(--line);stroke-dasharray:5 5"/>
+      <text class="mono" x="14" y="778">HR</text>
+
+      <rect class="term" x="190" y="30" width="230" height="44" rx="22"/>
+      <text class="t" x="305" y="58" text-anchor="middle">Employee forgot to scan</text>
+      <path class="flow" d="M305,74 V110" marker-end="url(#a6)"/>
+
+      <rect class="proc" x="168" y="110" width="274" height="60" rx="5"/>
+      <text class="t" x="305" y="131" text-anchor="middle">Fill a forgotten-scan request</text>
+      <text class="s" x="305" y="147" text-anchor="middle">the day, scan-in / scan-out time, reason</text>
+      <text class="mono" x="305" y="162" text-anchor="middle">ATT.CLOCK_LOG_APPEND + _DTL · PENDING</text>
+      <path class="flow" d="M305,170 V206" marker-end="url(#a6)"/>
+
+      <polygon class="dec" points="305,206 435,256 305,306 175,256"/>
+      <text class="t" x="305" y="260" text-anchor="middle">Submit it now?</text>
+      <path class="flow-n" d="M435,256 H560" marker-end="url(#a6n)"/>
+      <text class="no" x="498" y="248" text-anchor="middle">No</text>
+      <rect class="term" x="560" y="234" width="250" height="44" rx="22"/>
+      <text class="t" x="685" y="253" text-anchor="middle">Stays a draft</text>
+      <text class="tiny" x="685" y="268" text-anchor="middle">PENDING - edit it, or delete it</text>
+
+      <text class="yes" x="320" y="324">Yes</text>
+      <path class="flow-y" d="M305,306 V342" marker-end="url(#a6y)"/>
+      <rect class="proc" x="178" y="342" width="254" height="50" rx="5"/>
+      <text class="t" x="305" y="363" text-anchor="middle">Submitted</text>
+      <text class="mono" x="305" y="380" text-anchor="middle">LTR_STS = SUBMIT</text>
+      <path class="flow" d="M305,392 V540" marker-end="url(#a6)"/>
+
+      <polygon class="dec" points="305,540 435,590 305,640 175,590"/>
+      <text class="t" x="305" y="594" text-anchor="middle">Recommend it?</text>
+      <path class="flow-n" d="M435,590 H560" marker-end="url(#a6n)"/>
+      <text class="no" x="498" y="582" text-anchor="middle">No</text>
+      <rect class="term" x="560" y="568" width="250" height="44" rx="22" style="stroke:var(--no)"/>
+      <text class="t" x="685" y="587" text-anchor="middle">Rejected</text>
+      <text class="mono" x="685" y="602" text-anchor="middle">LTR_STS = REJECT</text>
+
+      <text class="yes" x="320" y="658">Yes</text>
+      <path class="flow-y" d="M305,640 V676" marker-end="url(#a6y)"/>
+      <rect class="proc" x="178" y="676" width="254" height="50" rx="5"/>
+      <text class="t" x="305" y="697" text-anchor="middle">Recommended</text>
+      <text class="mono" x="305" y="714" text-anchor="middle">LTR_STS = RECOMMEND</text>
+      <path class="flow" d="M305,726 V800" marker-end="url(#a6)"/>
+
+      <polygon class="dec" points="305,800 435,850 305,900 175,850"/>
+      <text class="t" x="305" y="854" text-anchor="middle">Approve it?</text>
+      <path class="flow-n" d="M435,850 H560" marker-end="url(#a6n)"/>
+      <text class="no" x="498" y="842" text-anchor="middle">No</text>
+      <rect class="term" x="560" y="828" width="250" height="44" rx="22" style="stroke:var(--no)"/>
+      <text class="t" x="685" y="847" text-anchor="middle">Rejected</text>
+      <text class="mono" x="685" y="862" text-anchor="middle">LTR_STS = REJECT</text>
+
+      <text class="yes" x="320" y="918">Yes</text>
+      <path class="flow-y" d="M305,900 V936" marker-end="url(#a6y)"/>
+      <rect class="proc" x="178" y="936" width="254" height="50" rx="5" style="stroke:var(--yes)"/>
+      <text class="t" x="305" y="957" text-anchor="middle">Approved</text>
+      <text class="mono" x="305" y="974" text-anchor="middle">LTR_STS = NORMAL</text>
+      <text class="tiny" x="450" y="958">can still be reversed:</text>
+      <text class="tiny" x="450" y="972">NORMAL → REVERSE</text>
+      <path class="flow" d="M305,986 V1022" marker-end="url(#a6)"/>
+
+      <rect class="proc" x="158" y="1022" width="294" height="64" rx="5" style="stroke:var(--dec);fill:var(--dec-bg)"/>
+      <text class="t" x="305" y="1044" text-anchor="middle">The scan is not added yet</text>
+      <text class="s" x="305" y="1060" text-anchor="middle">approval does not write ATT.CLOCK_LOG, which is all</text>
+      <text class="s" x="305" y="1075" text-anchor="middle">the attendance calculation reads - open item</text>
+      <path class="flow" d="M305,1086 V1118" marker-end="url(#a6)"/>
+      <rect class="term" x="190" y="1118" width="230" height="44" rx="22"/>
+      <text class="t" x="305" y="1145" text-anchor="middle">Request on file</text>
+      <text class="tiny" x="470" y="1145">every step kept in ATT.CLOCK_LOG_APPEND_STM</text>
+    </svg>
+  </div>
+  <p class="note"><b>Open item.</b> <code>ATT.SP_CLOCK_LOG_APPEND_APPROVE</code> only changes the status and writes the
+     history. Until it also writes the approved times into <code>ATT.CLOCK_LOG</code> (and the reverse takes them out
+     again), the day still counts as a missing scan in attendance and payroll.</p>
+</section>
+
+<!-- ══════════════════════════════════════════════ -->
+<section id="report">
+  <h2><span class="n">07</span> Running a report</h2>
+  <p class="lede">All 26 reports run the same way - one API action, no code per report. The details are on the
+     <a href="reports.html">report flow</a> page.</p>
+
+  <div class="panel scroll w720">
+    <svg viewBox="0 0 840 900" role="img" aria-label="Flowchart of running a report from the filter to the report viewer">
+      <defs>
+        <marker id="a7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+        <marker id="a7y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--yes)"/></marker>
+        <marker id="a7n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--no)"/></marker>
+      </defs>
+
+      <rect class="term" x="190" y="30" width="230" height="44" rx="22"/>
+      <text class="t" x="305" y="58" text-anchor="middle">User opens a report screen</text>
+      <path class="flow" d="M305,74 V108" marker-end="url(#a7)"/>
+
+      <polygon class="data" points="198,108 434,108 412,160 176,160"/>
+      <text class="t" x="305" y="130" text-anchor="middle">Choose the filter, press Preview</text>
+      <text class="s" x="305" y="147" text-anchor="middle">branch, dates, month - each screen its own</text>
+      <path class="flow" d="M305,160 V196" marker-end="url(#a7)"/>
+
+      <rect class="proc" x="168" y="196" width="274" height="52" rx="5"/>
+      <text class="t" x="305" y="217" text-anchor="middle">Send it to the API</text>
+      <text class="mono" x="305" y="234" text-anchor="middle">POST /api/report/view { RPT_CODE, filter, PARAMS }</text>
+      <path class="flow" d="M305,248 V284" marker-end="url(#a7)"/>
+
+      <polygon class="dec" points="305,284 445,334 305,384 165,334"/>
+      <text class="t" x="305" y="330" text-anchor="middle">May this user</text>
+      <text class="t" x="305" y="345" text-anchor="middle">see the report?</text>
+      <path class="flow-n" d="M445,334 H560" marker-end="url(#a7n)"/>
+      <text class="no" x="500" y="326" text-anchor="middle">No</text>
+      <rect class="term" x="560" y="312" width="250" height="44" rx="22" style="stroke:var(--no)"/>
+      <text class="t" x="685" y="331" text-anchor="middle">403 - no permission</text>
+      <text class="mono" x="685" y="346" text-anchor="middle">RPT.SPV_REPORT_RIGHT</text>
+
+      <text class="yes" x="320" y="402">Yes</text>
+      <path class="flow-y" d="M305,384 V420" marker-end="url(#a7y)"/>
+      <polygon class="dec" points="305,420 445,470 305,520 165,470"/>
+      <text class="t" x="305" y="466" text-anchor="middle">Set up, turned on</text>
+      <text class="t" x="305" y="481" text-anchor="middle">and designed?</text>
+      <path class="flow-n" d="M445,470 H560" marker-end="url(#a7n)"/>
+      <text class="no" x="500" y="462" text-anchor="middle">No</text>
+      <rect class="term" x="560" y="448" width="250" height="44" rx="22" style="stroke:var(--no)"/>
+      <text class="t" x="685" y="467" text-anchor="middle">Refused, with the reason</text>
+      <text class="mono" x="685" y="482" text-anchor="middle">RPT.SPI_REPORT_RUN</text>
+
+      <text class="yes" x="320" y="538">Yes</text>
+      <path class="flow-y" d="M305,520 V556" marker-end="url(#a7y)"/>
+      <rect class="sub" x="168" y="556" width="274" height="62" rx="4"/>
+      <line x1="177" y1="556" x2="177" y2="618" style="stroke:var(--sub);stroke-width:1.8"/>
+      <line x1="433" y1="556" x2="433" y2="618" style="stroke:var(--sub);stroke-width:1.8"/>
+      <text class="t" x="305" y="577" text-anchor="middle">Run the report's procedures</text>
+      <text class="s" x="305" y="594" text-anchor="middle">PROC1..6: filter fields to parameters, by name</text>
+      <text class="mono" x="305" y="609" text-anchor="middle">US_ID · HOME_BR_ID from the session</text>
+      <text class="tiny" x="460" y="580">RPT.SPR_… only</text>
+      <text class="tiny" x="460" y="594">branches: PAY.FN_PAYROLL_BRANCH_SCOPE</text>
+      <path class="flow" d="M305,618 V654" marker-end="url(#a7)"/>
+
+      <polygon class="data" points="198,654 434,654 412,706 176,706"/>
+      <text class="t" x="305" y="676" text-anchor="middle">Answer the screen</text>
+      <text class="mono" x="305" y="693" text-anchor="middle">{ report: design, data: rows, params }</text>
+      <path class="flow" d="M305,706 V742" marker-end="url(#a7)"/>
+
+      <rect class="proc" x="168" y="742" width="274" height="52" rx="5"/>
+      <text class="t" x="305" y="763" text-anchor="middle">The Report Viewer draws the pages</text>
+      <text class="s" x="305" y="780" text-anchor="middle">zoom, find, export, print - web or phone</text>
+      <path class="flow" d="M305,794 V830" marker-end="url(#a7)"/>
+      <rect class="term" x="190" y="830" width="230" height="44" rx="22" style="stroke:var(--yes)"/>
+      <text class="t" x="305" y="857" text-anchor="middle">Report on screen</text>
+    </svg>
+  </div>
+</section>
 
 </div>
 

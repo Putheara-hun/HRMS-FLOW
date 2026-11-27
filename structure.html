@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HRMS Project Structure</title>
+<style>
+  :root{
+    --bg:#f6f8fc; --panel:#ffffff; --ink:#16202e; --muted:#5d6e85; --faint:#8798ad;
+    --line:#dde5f0; --line-soft:#eaf0f8; --accent:#3b6fd4; --accent-soft:#e8f0fe;
+    --shadow:0 1px 2px rgba(16,32,56,.05), 0 8px 24px -12px rgba(16,32,56,.18);
+
+    --cmf:#5b6b8c; --cmf-bg:#eef1f7;
+    --hr:#2f6fd0;  --hr-bg:#e7f0fd;
+    --rec:#7a4fd0; --rec-bg:#f0eafc;
+    --att:#0f8a8a; --att-bg:#e2f5f4;
+    --pay:#1f7a4d; --pay-bg:#e3f4ea;
+    --ass:#b4661b; --ass-bg:#fbeedd;
+    --prf:#c0407a; --prf-bg:#fce9f1;
+    --eng:#1b72a8; --eng-bg:#e4f1f9;
+    --lnd:#6a8f16; --lnd-bg:#eff6dd;
+    --sys:#6b7684; --sys-bg:#eef0f3;
+    --warn:#b4451b; --warn-bg:#fbe9e2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0e1420; --panel:#151d2b; --ink:#e6ecf5; --muted:#9fb0c6; --faint:#78889e;
+      --line:#263345; --line-soft:#1d2736; --accent:#6c9bf0; --accent-soft:#1b2940;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+
+      --cmf:#9aa9c6; --cmf-bg:#1e2534;
+      --hr:#74a6f0;  --hr-bg:#16243a;
+      --rec:#b394ef; --rec-bg:#241c3a;
+      --att:#4cc5c0; --att-bg:#112b2c;
+      --pay:#5cc189; --pay-bg:#12271c;
+      --ass:#e0a05c; --ass-bg:#2b1f12;
+      --prf:#ef84b2; --prf-bg:#2d1521;
+      --eng:#5db2e0; --eng-bg:#112533;
+      --lnd:#a7c758; --lnd-bg:#1f2612;
+      --sys:#9aa5b4; --sys-bg:#1c222b;
+      --warn:#e08a5c; --warn-bg:#2d1a12;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e1420; --panel:#151d2b; --ink:#e6ecf5; --muted:#9fb0c6; --faint:#78889e;
+    --line:#263345; --line-soft:#1d2736; --accent:#6c9bf0; --accent-soft:#1b2940;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    --cmf:#9aa9c6; --cmf-bg:#1e2534;  --hr:#74a6f0;  --hr-bg:#16243a;
+    --rec:#b394ef; --rec-bg:#241c3a;  --att:#4cc5c0; --att-bg:#112b2c;
+    --pay:#5cc189; --pay-bg:#12271c;  --ass:#e0a05c; --ass-bg:#2b1f12;
+    --prf:#ef84b2; --prf-bg:#2d1521;  --eng:#5db2e0; --eng-bg:#112533;
+    --lnd:#a7c758; --lnd-bg:#1f2612;  --sys:#9aa5b4; --sys-bg:#1c222b;
+    --warn:#e08a5c; --warn-bg:#2d1a12;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:70px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 16px}
+
+  /* ── header ─────────────────────────────────────────── */
+  header{
+    background:linear-gradient(140deg,#1c2e52 0%,#2a4a7f 60%,#2f6fd0 140%);
+    color:#fff; padding:40px 0 34px;
+  }
+  header h1{margin:0 0 6px; font-size:1.85rem; letter-spacing:-.02em; font-weight:700}
+  header p{margin:0; color:#bcd0ee; max-width:70ch}
+  .stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+  .stat{
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16);
+    border-radius:10px; padding:9px 14px; min-width:104px;
+  }
+  .stat b{display:block; font-size:1.3rem; line-height:1.2}
+  .stat span{font-size:.72rem; color:#b8cdeb; text-transform:uppercase; letter-spacing:.07em}
+
+  /* ── nav ────────────────────────────────────────────── */
+  nav{
+    position:sticky; top:0; z-index:50; background:var(--panel);
+    border-bottom:1px solid var(--line); box-shadow:0 1px 3px rgba(16,32,56,.06);
+  }
+  nav .wrap{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{
+    color:var(--muted); text-decoration:none; padding:13px 13px; font-size:.83rem;
+    font-weight:600; white-space:nowrap; border-bottom:2px solid transparent;
+  }
+  nav a:hover{color:var(--ink); background:var(--line-soft)}
+
+  /* ── sections ───────────────────────────────────────── */
+  section{padding:46px 0 10px}
+  h2{
+    margin:0 0 6px; font-size:1.28rem; letter-spacing:-.01em;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  h2 .n{
+    font-size:.72rem; font-weight:700; color:var(--accent);
+    background:var(--accent-soft); border-radius:6px; padding:3px 8px; letter-spacing:.05em;
+  }
+  h3{margin:30px 0 10px; font-size:1rem; letter-spacing:-.005em}
+  .lede{color:var(--muted); margin:0 0 22px; max-width:78ch}
+  .panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:22px; box-shadow:var(--shadow); margin-bottom:18px;
+  }
+  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  .scroll svg{display:block; min-width:720px; width:100%; height:auto}
+
+  /* ── domain cards ───────────────────────────────────── */
+  .domains{display:grid; grid-template-columns:repeat(auto-fill,minmax(228px,1fr)); gap:12px}
+  .dom{
+    border:1px solid var(--line); border-left:4px solid var(--c); border-radius:11px;
+    padding:13px 15px; background:var(--panel);
+  }
+  .dom .code{
+    font:700 .68rem/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.09em;
+    color:var(--c); background:var(--cbg); border-radius:5px; padding:4px 7px; display:inline-block;
+  }
+  .dom h4{margin:9px 0 4px; font-size:.95rem}
+  .dom p{margin:0; font-size:.8rem; color:var(--muted); line-height:1.5}
+  .dom .tables{
+    margin-top:9px; padding-top:9px; border-top:1px dashed var(--line);
+    font:.72rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--faint);
+  }
+
+  /* ── pipeline / steps ───────────────────────────────── */
+  .steps{counter-reset:s; display:grid; gap:10px}
+  .step{
+    display:grid; grid-template-columns:30px 1fr; gap:14px; align-items:start;
+    padding:13px 15px; border:1px solid var(--line); border-radius:11px; background:var(--panel);
+  }
+  .step::before{
+    counter-increment:s; content:counter(s);
+    width:26px; height:26px; border-radius:7px; display:grid; place-items:center;
+    background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:.78rem;
+  }
+  .step b{display:block; font-size:.92rem; margin-bottom:2px}
+  .step p{margin:0; font-size:.83rem; color:var(--muted)}
+  .step code{font-size:.78rem}
+
+  code{
+    font:.82em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:var(--line-soft); border-radius:4px; padding:1.5px 5px; color:var(--ink);
+  }
+
+  /* ── tables ─────────────────────────────────────────── */
+  table{width:100%; border-collapse:collapse; font-size:.85rem}
+  th{
+    text-align:left; font-size:.7rem; text-transform:uppercase; letter-spacing:.07em;
+    color:var(--faint); padding:9px 11px; border-bottom:1px solid var(--line); font-weight:700;
+  }
+  td{padding:10px 11px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  td code{white-space:nowrap}
+
+  .note{
+    border-left:3px solid var(--warn); background:var(--warn-bg);
+    border-radius:0 9px 9px 0; padding:12px 15px; margin:16px 0; font-size:.86rem;
+  }
+  .note b{color:var(--warn)}
+
+  .legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; font-size:.76rem; color:var(--muted)}
+  .legend span{display:inline-flex; align-items:center; gap:6px}
+  .swatch{width:22px; height:3px; border-radius:2px; display:inline-block}
+
+  footer{
+    margin-top:50px; padding:26px 0 44px; border-top:1px solid var(--line);
+    color:var(--faint); font-size:.8rem;
+  }
+
+  /* ── svg shared ─────────────────────────────────────── */
+  svg text{font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif; fill:var(--ink)}
+  svg .t   {font-size:12.5px; font-weight:600}
+  svg .s   {font-size:10.5px; fill:var(--muted); font-weight:400}
+  svg .tiny{font-size:9.5px; fill:var(--faint); font-weight:400}
+  svg .lbl {font-size:9.5px; fill:var(--faint); font-weight:600; letter-spacing:.06em}
+  svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10px; fill:var(--muted)}
+  svg .edge{stroke:var(--line); stroke-width:1.6; fill:none}
+  svg .edge-strong{stroke:var(--accent); stroke-width:2; fill:none}
+  svg .edge-dash{stroke:var(--line); stroke-width:1.5; fill:none; stroke-dasharray:4 4}
+  svg .box{fill:var(--panel); stroke:var(--line); stroke-width:1.5}
+  svg .band{fill:var(--line-soft); stroke:none}
+
+  @media (max-width:640px){
+    header{padding:30px 0 26px}
+    header h1{font-size:1.4rem}
+    .panel{padding:15px}
+    section{padding:34px 0 6px}
+  }
+  @media print{
+    nav{display:none} header{background:#1c2e52 !important; -webkit-print-color-adjust:exact}
+    .panel{break-inside:avoid; box-shadow:none}
+    section{padding:18px 0}
+  }
+
+  /* ── added for the structure and report pages ── */
+  .hbtn{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:9px;
+        padding:9px 15px;text-decoration:none;font-size:.86rem;font-weight:600}
+  .hbtn:hover{background:rgba(255,255,255,.22)}
+  .tree{margin:0; font:.8rem/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--ink);
+        white-space:pre; overflow-x:auto}
+  .step > div{min-width:0}
+  footer code{font-size:.78em}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>HRMS — Project Structure</h1>
+    <p>Where everything lives, and how one click travels: the Vue screen in the browser, the Spring API, the stored
+       procedures in SQL Server, and the report viewer beside them. Read this first before changing anything.</p>
+    <p style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap">
+      <a class="hbtn" href="index.html">← System map</a>
+      <a class="hbtn" href="reports.html">Report flow →</a>
+      <a class="hbtn" href="flowchart.html">Flowcharts →</a>
+      <a class="hbtn" href="erd.html">Entity diagrams →</a>
+    </p>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>Layers</span></div>
+      <div class="stat"><b>177</b><span>Vue files</span></div>
+      <div class="stat"><b>93</b><span>API controllers</span></div>
+      <div class="stat"><b>1,101</b><span>Procedures</span></div>
+      <div class="stat"><b>219</b><span>Tables</span></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#repos">Repositories</a>
+    <a href="#layers">Three layers</a>
+    <a href="#click">One click</a>
+    <a href="#db">DB folder</a>
+    <a href="#api">webapi</a>
+    <a href="#ui">webui</a>
+    <a href="#names">Naming</a>
+    <a href="#security">Security</a>
+    <a href="#deploy">Build &amp; deploy</a>
+    <a href="reports.html" style="color:var(--accent);margin-left:auto">Report flow →</a>
+    <a href="index.html" style="color:var(--accent)">System map →</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="repos">
+  <h2><span class="n">01</span> The repositories</h2>
+  <p class="lede">Four folders make up the system. HRMS is the product; the other three are the report designer, the
+     report viewer site, and this documentation.</p>
+  <div class="domains">
+    <div class="dom" style="--c:var(--hr);--cbg:var(--hr-bg)">
+      <span class="code">HRMS</span>
+      <h4>The product</h4>
+      <p>Database scripts, the Java API and the Vue web app, plus the deploy package. GitLab
+         <code>topfintech-solution/fintch_hrm</code>.</p>
+      <div class="tables">DB/ · webapi/ · webui/ · FINTECH_CONNTECTION/ · hrm/ (build output) · build.cmd</div>
+    </div>
+    <div class="dom" style="--c:var(--rec);--cbg:var(--rec-bg)">
+      <span class="code">ReportTool</span>
+      <h4>Report designer &amp; engine</h4>
+      <p>Where report designs are drawn and where the report engine and the viewer's code are written. Its site:
+         <code>reporttool-server.onrender.com</code>.</p>
+      <div class="tables">src/engine · src/viewer · src/export · public/viewer.js</div>
+    </div>
+    <div class="dom" style="--c:var(--att);--cbg:var(--att-bg)">
+      <span class="code">Reportviewer</span>
+      <h4>The viewer site</h4>
+      <p>The read-only viewer every report screen shows, copied from ReportTool (<code>npm run sync</code>). Pushed to
+         GitHub, served by Render at <code>report-viewer-h88h.onrender.com</code>.</p>
+      <div class="tables">src/ (copies) · examples/vue · flutter/report_viewer · render.yaml</div>
+    </div>
+    <div class="dom" style="--c:var(--sys);--cbg:var(--sys-bg)">
+      <span class="code">HRMS-FLOW</span>
+      <h4>This documentation</h4>
+      <p>System map, flowcharts, entity diagrams, field reference, mobile design, structure and report flow.</p>
+      <div class="tables">index · flowchart · erd · schema · structure · reports · mobile · components</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="layers">
+  <h2><span class="n">02</span> Three layers</h2>
+  <p class="lede">The browser never touches the database. Every screen talks to the API with a JSON post; the API
+     checks the session and calls a stored procedure; the procedure holds the business rules.</p>
+  <div class="panel scroll">
+    <svg viewBox="0 0 1120 470" role="img" aria-label="The three layers: web app, API and database, with the report viewer and file storage beside them">
+      <defs>
+        <marker id="sa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+        <marker id="sf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--faint)"/></marker>
+      </defs>
+      <!-- browser -->
+      <rect class="box" x="16" y="20" width="320" height="300" rx="12" style="stroke:var(--hr)"/>
+      <text class="lbl" x="34" y="46" style="fill:var(--hr)">BROWSER · webui</text>
+      <text class="t" x="34" y="72">Vue 3 · Vite · PrimeVue · Pinia</text>
+      <text class="s" x="34" y="96">modules/&lt;area&gt;/&lt;Screen&gt;.vue — one per menu</text>
+      <text class="s" x="34" y="116">widgets/ — Table, ReportViewer, ReportFilter …</text>
+      <text class="s" x="34" y="136">stores/ — session, tab, ui, notification</text>
+      <text class="s" x="34" y="156">utils/helper.js — $api.post, $msg, getlabel</text>
+      <rect class="band" x="34" y="176" width="284" height="124" rx="8"/>
+      <text class="lbl" x="48" y="198">EVERY CALL</text>
+      <text class="mono" x="48" y="220">POST {API_URL}/api/…  JSON</text>
+      <text class="mono" x="48" y="240">x-auth  login token</text>
+      <text class="mono" x="48" y="258">x-cred  company → database</text>
+      <text class="mono" x="48" y="276">x-user  OS / browser / device</text>
+      <text class="mono" x="48" y="294">x-pms   the menu (rights)</text>
+      <!-- api -->
+      <rect class="box" x="400" y="20" width="320" height="300" rx="12" style="stroke:var(--pay)"/>
+      <text class="lbl" x="418" y="46" style="fill:var(--pay)">API · webapi</text>
+      <text class="t" x="418" y="72">Spring Boot 3.2 · Java 17</text>
+      <text class="s" x="418" y="96">AuthInterceptor — session, lock screen</text>
+      <text class="s" x="418" y="116">feature/&lt;area&gt;/web/*Controller — 93</text>
+      <text class="s" x="418" y="136">BaseController — ok(), refusal()</text>
+      <text class="s" x="418" y="156">IConnectionX (fintech-connection)</text>
+      <rect class="band" x="418" y="176" width="284" height="124" rx="8"/>
+      <text class="lbl" x="432" y="198">A CONTROLLER ACTION</text>
+      <text class="mono" x="432" y="220">param.add("US_ID", session.get(…))</text>
+      <text class="mono" x="432" y="240">param.add(fields of the post)</text>
+      <text class="mono" x="432" y="258">db.query("ATT.SP_…", param)</text>
+      <text class="mono" x="432" y="276">return ok(rows)  /  {ok:false,</text>
+      <text class="mono" x="432" y="294">  message} when RESULT = NO</text>
+      <!-- db -->
+      <rect class="box" x="784" y="20" width="320" height="300" rx="12" style="stroke:var(--att)"/>
+      <text class="lbl" x="802" y="46" style="fill:var(--att)">DATABASE · SQL Server HRMS</text>
+      <text class="t" x="802" y="72">Stored procedures hold the rules</text>
+      <text class="s" x="802" y="96">CMF · HR · REC · ATT · PAY · ASS</text>
+      <text class="s" x="802" y="116">PRF · ENG · LND · RPT</text>
+      <text class="s" x="802" y="136">USP · DSP · SYSUP · ACC (platform)</text>
+      <text class="s" x="802" y="156">219 tables · 85 history twins (_STM)</text>
+      <rect class="band" x="802" y="176" width="284" height="124" rx="8"/>
+      <text class="lbl" x="816" y="198">A SAVE</text>
+      <text class="mono" x="816" y="220">SP_X_B4SAVE  → RESULT YES / NO</text>
+      <text class="mono" x="816" y="240">SP_X_SAVE    → the table</text>
+      <text class="mono" x="816" y="258">             + X_STM history row</text>
+      <text class="mono" x="816" y="276">SPV_X / SPI_X → lists / one record</text>
+      <text class="mono" x="816" y="294">SPR_X        → report rows</text>
+      <!-- arrows -->
+      <path class="edge-strong" d="M336,120 H396" marker-end="url(#sa)"/>
+      <path class="edge-strong" d="M720,120 H780" marker-end="url(#sa)"/>
+      <text class="tiny" x="366" y="110" text-anchor="middle">JSON</text>
+      <text class="tiny" x="750" y="110" text-anchor="middle">EXEC</text>
+      <!-- beside -->
+      <rect class="box" x="16" y="360" width="320" height="90" rx="12" style="stroke:var(--rec)"/>
+      <text class="lbl" x="34" y="384" style="fill:var(--rec)">REPORT VIEWER (another site)</text>
+      <text class="s" x="34" y="406">an iframe in each report screen; draws the</text>
+      <text class="s" x="34" y="424">design with the rows the API sends back</text>
+      <path class="edge-dash" d="M176,320 V356" marker-end="url(#sf)"/>
+      <rect class="box" x="400" y="360" width="320" height="90" rx="12" style="stroke:var(--ass)"/>
+      <text class="lbl" x="418" y="384" style="fill:var(--ass)">FILES &amp; MAIL</text>
+      <text class="s" x="418" y="406">photos, CVs, documents: Google Drive (SYSUP.FILE)</text>
+      <text class="s" x="418" y="424">/images/{company}/… served by the API · e-mail</text>
+      <path class="edge-dash" d="M560,320 V356" marker-end="url(#sf)"/>
+      <rect class="box" x="784" y="360" width="320" height="90" rx="12" style="stroke:var(--sys)"/>
+      <text class="lbl" x="802" y="384" style="fill:var(--sys)">ONE API, MANY COMPANIES</text>
+      <text class="s" x="802" y="406">x-cred picks the company's connection</text>
+      <text class="s" x="802" y="424">(FINTECH_CONNTECTION, .env)</text>
+      <path class="edge-dash" d="M944,320 V356" marker-end="url(#sf)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="click">
+  <h2><span class="n">03</span> One click, end to end</h2>
+  <p class="lede">Saving a leave request, step by step. Every save in HRMS works the same way: check first
+     (<code>B4SAVE</code>), then write (<code>SAVE</code>).</p>
+  <div class="steps">
+    <div class="step"><div><b>The screen posts</b><p><code>webui/src/modules/Time and Attendance/LeaveRequest.vue</code>
+      calls <code>$api.post("/api/leaverequest/b4save", dto)</code>. <code>utils/helper.js</code> adds the app type, the
+      device and the four headers, shows the loading bar, and turns errors into messages.</p></div></div>
+    <div class="step"><div><b>The API checks the session</b><p><code>common/security/AuthInterceptor</code>: no session for
+      <code>x-auth</code> → 401 (back to the login); the lock screen is up → 423 (back to the lock screen).</p></div></div>
+    <div class="step"><div><b>The controller builds the parameters</b><p><code>feature/attendance/web/LeaveRequestController</code>
+      copies the fields of the post into <code>DynamicParameters</code>. Who is asking (<code>US_ID</code>, the branch) always
+      comes from the session — never from the post.</p></div></div>
+    <div class="step"><div><b>The database checks</b><p><code>ATT.SP_LEAVE_REQUEST_B4SAVE</code> answers
+      <code>RESULT = YES</code>, or <code>NO</code> with <code>MSG_TEXT</code>. The API turns a NO into
+      <code>{ ok: false, message }</code> and the screen shows the sentence.</p></div></div>
+    <div class="step"><div><b>The database writes</b><p>The screen posts <code>/api/leaverequest/save</code>:
+      <code>ATT.SP_LEAVE_REQUEST_SAVE</code> writes the request and a history row in <code>ATT.LEAVE_REQUEST_STM</code>
+      (who, when, old and new values).</p></div></div>
+    <div class="step"><div><b>The list refreshes</b><p><code>/viewdata</code> → <code>ATT.SPV_LEAVE_REQUEST</code> (a page of rows
+      and <code>TOTAL_ROW</code>); opening one → <code>/getdata</code> → <code>ATT.SPI_LEAVE_REQUEST</code>.</p></div></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="db">
+  <h2><span class="n">04</span> The DB folder</h2>
+  <p class="lede">Every object of the database is a script in <code>DB/</code>, filed by schema. The numbered folders
+     are also the order to run them in.</p>
+  <div class="panel">
+    <table>
+      <thead><tr><th style="width:24%">Folder</th><th>What is in it</th><th style="width:12%">Files</th></tr></thead>
+      <tbody>
+        <tr><td><code>01-TABLE</code></td><td>One script per table, a folder per schema (<code>01 HR.COREHR</code>, <code>03 PAYROLL</code>,
+          <code>08 RPT.REPORT</code> …). Each main table has its <code>_STM</code> history twin.</td><td>219</td></tr>
+        <tr><td><code>02-FUNCTION</code></td><td>Shared functions: general helpers, parameter lists, system lookups, user rights.</td><td>70</td></tr>
+        <tr><td><code>03-PROCEDURE</code></td><td>The business rules, a folder per schema and screen, numbered in the order a
+          screen uses them: <code>01-SPV</code> list, <code>02-SPI</code> one record, <code>05 B4SAVE</code>, <code>06 SAVE</code> …
+          <code>09 RPT.REPORT</code> holds the report procedures (<code>03 REPORTS/NN-SPR_*.sql</code>).</td><td>1,171</td></tr>
+        <tr><td><code>04-SCRIPT</code></td><td>One-off data fixes and test scenarios (e.g. the forgotten-scan test data and its clean-up).</td><td>13</td></tr>
+        <tr><td><code>05-DEPLOY</code></td><td>Ordered deploy scripts per area — menus, rights, captions, settings, data moves.
+          <code>12 REPORT/001 … 008</code> sets up the reports; each folder has a README.</td><td>192</td></tr>
+        <tr><td><code>06-REPORT_DESIGN</code></td><td>The generators of the report designs: <code>build.mjs</code> + <code>specs-more.mjs</code>
+          (→ <code>rpt.*.html</code> and <code>007</code>), <code>catalog-sql.mjs</code> (→ <code>004–006</code>), <code>saved/</code>
+          copies of designs saved by hand.</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>Deploying SQL.</b> Run scripts with <code>sqlcmd -I -f 65001</code> (UTF-8 for Khmer). Run a change as a dry run
+     first — inside a transaction that is rolled back — then for real. Procedures are <code>WITH ENCRYPTION</code>: the
+     <code>.sql</code> file in <code>DB/</code> is the only readable copy.</p>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="api">
+  <h2><span class="n">05</span> webapi — the Spring API</h2>
+  <p class="lede">A thin layer: it checks who is asking, passes the fields to a procedure and returns its rows. No
+     business rule should live here.</p>
+  <div class="panel">
+    <pre class="tree">webapi/src/main/java/com/fintech/webapi/
+├─ common/
+│  ├─ base/        BaseController (ok, refusal, execNonQuery), ControllerX, ModelBase
+│  ├─ security/    AuthInterceptor, Security, @Pms @SkipAuth @SkipCred @AllowLocked
+│  ├─ session/     SessionX — login tokens (x-auth) and the session's values
+│  ├─ service/     FileStore, GoogleDriveService, ImageKinds, MediaCache
+│  └─ exception/   GlobalExceptionHandler
+├─ config/         connections per company, CORS / web, Jackson, OpenAPI
+├─ core/
+└─ feature/        one folder per area, each with web/ (controllers) and dto/
+   ├─ asset · attendance · companyprofile · datasupport · devoption · engagement
+   ├─ filemg · hr · learning · payroll · performance · recruitment
+   └─ report (ReportController: /api/report/view) · userandpermission
+resources/application.yml (+ -dev, -prod) · .env (connection, never committed)</pre>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="ui">
+  <h2><span class="n">06</span> webui — the Vue app</h2>
+  <p class="lede">One <code>.vue</code> file per screen. A menu in <code>USP.PERMISSION</code> names its screen
+     (<code>PMS_FORM_NAME</code>) and the app opens that file in a tab — no router entry per screen.</p>
+  <div class="panel">
+    <pre class="tree">webui/
+├─ public/config.js        window.APP_CONFIG.API_URL — where the API is
+└─ src/
+   ├─ modules/             the screens, a folder per menu area
+   │  ├─ Core HR · Time and Attendance · Payroll · Recruitment ATS · Performance
+   │  ├─ Engagement · Learning and Dev · Asset Assign · DashBoard
+   │  ├─ Administration Tools (company profile, data support, developer options)
+   │  ├─ User and Permission
+   │  └─ Report            Rpt*.vue (one per report) · report.js · catalog.js · parts/
+   ├─ widgets/             Table, TablePigination, ReportViewer, ReportFilter, MapPicker, Modal …
+   ├─ components/          Header, sidebar, shared pieces
+   ├─ stores/              Pinia: session, tab, ui, notification
+   ├─ utils/               helper ($api, $msg, getlabel), reportViewer, tax, nssfformula, workflow …
+   ├─ config/              languages, router
+   └─ pages/               login, lock, Careers (public job page)</pre>
+  </div>
+  <p class="note"><b>Captions.</b> Screen words are not in the code: each screen reads its sheet in
+     <code>SYSUP.SYSLANGUAGE</code> (named like its menu code) in English or Khmer, with the screen's own text as the
+     fallback. Change words on the Language screen, not in the <code>.vue</code>.</p>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="names">
+  <h2><span class="n">07</span> Naming that repeats everywhere</h2>
+  <p class="lede">Learn these once and any screen, procedure or table can be found from any other.</p>
+  <div class="panel">
+    <table>
+      <thead><tr><th style="width:30%">Name</th><th>Means</th></tr></thead>
+      <tbody>
+        <tr><td><code>SCHEMA.SPV_X</code></td><td>The list of a screen (a page of rows, <code>@ROW / @PAGINATION</code>, <code>TOTAL_ROW</code>)</td></tr>
+        <tr><td><code>SCHEMA.SPI_X</code></td><td>One record (and <code>SPI_X_DTL</code>, <code>SPI_X_STM</code> — its lines, its history)</td></tr>
+        <tr><td><code>SCHEMA.SPL_X</code></td><td>A short list for a picker / drop-down</td></tr>
+        <tr><td><code>SP_X_B4SAVE</code> → <code>SP_X_SAVE</code></td><td>Check (RESULT YES / NO + MSG_TEXT), then write. Same pair for
+          SUBMIT, RECOMMEND, APPROVE, REJECT, REVERSE, DELETE</td></tr>
+        <tr><td><code>RPT.SPR_X</code></td><td>The rows of a report (only <code>SPR_</code> procedures can feed a report)</td></tr>
+        <tr><td><code>FN_X</code> / <code>F_X</code></td><td>Functions (e.g. <code>PAY.FN_PAYROLL_BRANCH_SCOPE</code>, <code>HR.F_GET_QR_CONTENT</code>)</td></tr>
+        <tr><td><code>X</code> · <code>X_DTL</code> · <code>X_STM</code></td><td>A table, its lines, its history twin (every change: who, when, old / new values)</td></tr>
+        <tr><td><code>*_ID</code> · <code>CMI_ID</code> · <code>BR_ID</code> · <code>EMP_ID</code></td><td>Keys; company, branch and employee are on almost every row</td></tr>
+        <tr><td><code>TR_US / TR_DATE</code></td><td>Who made the row, when</td></tr>
+        <tr><td><code>LTR_US / LTR_DATE / LTR_STS</code></td><td>The last change and the row's state: <code>NORMAL</code>, <code>MODIFY</code>, <code>DELETE</code>, or
+          a request's step <code>PENDING → SUBMIT → RECOMMEND → NORMAL</code> (approved) · <code>REJECT</code> · <code>REVERSE</code></td></tr>
+        <tr><td><code>hrms.&lt;screen&gt;</code></td><td>A menu code (<code>USP.PERMISSION.PMS_CODE</code>) — also the screen's caption sheet,
+          and for reports the code <code>rpt.&lt;name&gt;</code> in Report Settings</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="security">
+  <h2><span class="n">08</span> Who may do what</h2>
+  <p class="lede">Four headers on every call, and three checks behind them.</p>
+  <div class="panel">
+    <table>
+      <thead><tr><th style="width:22%">Header</th><th>Carries</th><th>Checked by</th></tr></thead>
+      <tbody>
+        <tr><td><code>x-auth</code></td><td>The token the login gave</td><td>AuthInterceptor: a session for it, or 401. Lock screen up: 423</td></tr>
+        <tr><td><code>x-cred</code></td><td>The company (its database)</td><td>The connection is chosen by it; a token from another company does not match</td></tr>
+        <tr><td><code>x-user</code></td><td>OS / browser / device key</td><td>Must be the device that logged in</td></tr>
+        <tr><td><code>x-pms</code></td><td>The menu the call comes from</td><td>Rights of the user's rule on that menu (<code>@Pms</code>)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note"><b>Branches.</b> Lists and reports only show the branches a user may see:
+     <code>PAY.FN_PAYROLL_BRANCH_SCOPE(US_ID, HOME_BR_ID, …)</code>. The user and the home branch always come from the
+     session, so a post cannot ask for someone else's.</p>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="deploy">
+  <h2><span class="n">09</span> Build &amp; deploy</h2>
+  <p class="lede">The web app and the API are built into one package, <code>hrm/</code>; the database is changed with
+     scripts; the report viewer is its own site.</p>
+  <div class="steps">
+    <div class="step"><div><b>Database</b><p>Run the changed scripts from <code>DB/</code> — tables, functions, procedures, then the
+      area's <code>05-DEPLOY</code> scripts in number order. Dry run first, then commit.</p></div></div>
+    <div class="step"><div><b>API</b><p><code>webapi\mvnw clean package</code> → <code>fintech-webapi-1.0.0.jar</code> (Java 17). It runs as a
+      Windows service (<code>install-backend-service.ps1</code>); its <code>.env</code> holds the database login. Restart it after a
+      new jar.</p></div></div>
+    <div class="step"><div><b>Web app</b><p><code>npm run build</code> (Vite) → <code>hrm/index.html</code> + <code>hrm/assets/</code>, served by IIS
+      (<code>setup-local-iis.ps1</code>). <code>public/config.js</code> says where the API is.</p></div></div>
+    <div class="step"><div><b>Both at once</b><p><code>build.cmd</code> builds the API and the web app into <code>hrm\</code>. GitLab CI only
+      runs the security scans (SAST, secret detection) — it does not deploy.</p></div></div>
+    <div class="step"><div><b>Report viewer</b><p>Change it in ReportTool → <code>npm run sync</code> into Reportviewer → push to GitHub →
+      Render rebuilds <code>report-viewer-h88h.onrender.com</code> (or Manual Deploy). Report designs need no deploy of the
+      app: they are rows in <code>RPT.REPORT</code>.</p></div></div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">Written from the HRMS code and the live database, 27 Nov 2026. The numbers are counted from
+    the repository (screens, controllers, scripts) and from <code>sys.tables</code> / <code>sys.procedures</code>.</div>
+</footer>
+
+</body>
+</html>

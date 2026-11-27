@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HRMS Report Flow</title>
+<style>
+  :root{
+    --bg:#f6f8fc; --panel:#ffffff; --ink:#16202e; --muted:#5d6e85; --faint:#8798ad;
+    --line:#dde5f0; --line-soft:#eaf0f8; --accent:#3b6fd4; --accent-soft:#e8f0fe;
+    --shadow:0 1px 2px rgba(16,32,56,.05), 0 8px 24px -12px rgba(16,32,56,.18);
+
+    --cmf:#5b6b8c; --cmf-bg:#eef1f7;
+    --hr:#2f6fd0;  --hr-bg:#e7f0fd;
+    --rec:#7a4fd0; --rec-bg:#f0eafc;
+    --att:#0f8a8a; --att-bg:#e2f5f4;
+    --pay:#1f7a4d; --pay-bg:#e3f4ea;
+    --ass:#b4661b; --ass-bg:#fbeedd;
+    --prf:#c0407a; --prf-bg:#fce9f1;
+    --eng:#1b72a8; --eng-bg:#e4f1f9;
+    --lnd:#6a8f16; --lnd-bg:#eff6dd;
+    --sys:#6b7684; --sys-bg:#eef0f3;
+    --warn:#b4451b; --warn-bg:#fbe9e2;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0e1420; --panel:#151d2b; --ink:#e6ecf5; --muted:#9fb0c6; --faint:#78889e;
+      --line:#263345; --line-soft:#1d2736; --accent:#6c9bf0; --accent-soft:#1b2940;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+
+      --cmf:#9aa9c6; --cmf-bg:#1e2534;
+      --hr:#74a6f0;  --hr-bg:#16243a;
+      --rec:#b394ef; --rec-bg:#241c3a;
+      --att:#4cc5c0; --att-bg:#112b2c;
+      --pay:#5cc189; --pay-bg:#12271c;
+      --ass:#e0a05c; --ass-bg:#2b1f12;
+      --prf:#ef84b2; --prf-bg:#2d1521;
+      --eng:#5db2e0; --eng-bg:#112533;
+      --lnd:#a7c758; --lnd-bg:#1f2612;
+      --sys:#9aa5b4; --sys-bg:#1c222b;
+      --warn:#e08a5c; --warn-bg:#2d1a12;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e1420; --panel:#151d2b; --ink:#e6ecf5; --muted:#9fb0c6; --faint:#78889e;
+    --line:#263345; --line-soft:#1d2736; --accent:#6c9bf0; --accent-soft:#1b2940;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    --cmf:#9aa9c6; --cmf-bg:#1e2534;  --hr:#74a6f0;  --hr-bg:#16243a;
+    --rec:#b394ef; --rec-bg:#241c3a;  --att:#4cc5c0; --att-bg:#112b2c;
+    --pay:#5cc189; --pay-bg:#12271c;  --ass:#e0a05c; --ass-bg:#2b1f12;
+    --prf:#ef84b2; --prf-bg:#2d1521;  --eng:#5db2e0; --eng-bg:#112533;
+    --lnd:#a7c758; --lnd-bg:#1f2612;  --sys:#9aa5b4; --sys-bg:#1c222b;
+    --warn:#e08a5c; --warn-bg:#2d1a12;
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:70px}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 16px}
+
+  /* ── header ─────────────────────────────────────────── */
+  header{
+    background:linear-gradient(140deg,#1c2e52 0%,#2a4a7f 60%,#2f6fd0 140%);
+    color:#fff; padding:40px 0 34px;
+  }
+  header h1{margin:0 0 6px; font-size:1.85rem; letter-spacing:-.02em; font-weight:700}
+  header p{margin:0; color:#bcd0ee; max-width:70ch}
+  .stats{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+  .stat{
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16);
+    border-radius:10px; padding:9px 14px; min-width:104px;
+  }
+  .stat b{display:block; font-size:1.3rem; line-height:1.2}
+  .stat span{font-size:.72rem; color:#b8cdeb; text-transform:uppercase; letter-spacing:.07em}
+
+  /* ── nav ────────────────────────────────────────────── */
+  nav{
+    position:sticky; top:0; z-index:50; background:var(--panel);
+    border-bottom:1px solid var(--line); box-shadow:0 1px 3px rgba(16,32,56,.06);
+  }
+  nav .wrap{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none}
+  nav .wrap::-webkit-scrollbar{display:none}
+  nav a{
+    color:var(--muted); text-decoration:none; padding:13px 13px; font-size:.83rem;
+    font-weight:600; white-space:nowrap; border-bottom:2px solid transparent;
+  }
+  nav a:hover{color:var(--ink); background:var(--line-soft)}
+
+  /* ── sections ───────────────────────────────────────── */
+  section{padding:46px 0 10px}
+  h2{
+    margin:0 0 6px; font-size:1.28rem; letter-spacing:-.01em;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  h2 .n{
+    font-size:.72rem; font-weight:700; color:var(--accent);
+    background:var(--accent-soft); border-radius:6px; padding:3px 8px; letter-spacing:.05em;
+  }
+  h3{margin:30px 0 10px; font-size:1rem; letter-spacing:-.005em}
+  .lede{color:var(--muted); margin:0 0 22px; max-width:78ch}
+  .panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:22px; box-shadow:var(--shadow); margin-bottom:18px;
+  }
+  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  .scroll svg{display:block; min-width:720px; width:100%; height:auto}
+
+  /* ── domain cards ───────────────────────────────────── */
+  .domains{display:grid; grid-template-columns:repeat(auto-fill,minmax(228px,1fr)); gap:12px}
+  .dom{
+    border:1px solid var(--line); border-left:4px solid var(--c); border-radius:11px;
+    padding:13px 15px; background:var(--panel);
+  }
+  .dom .code{
+    font:700 .68rem/1 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.09em;
+    color:var(--c); background:var(--cbg); border-radius:5px; padding:4px 7px; display:inline-block;
+  }
+  .dom h4{margin:9px 0 4px; font-size:.95rem}
+  .dom p{margin:0; font-size:.8rem; color:var(--muted); line-height:1.5}
+  .dom .tables{
+    margin-top:9px; padding-top:9px; border-top:1px dashed var(--line);
+    font:.72rem/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--faint);
+  }
+
+  /* ── pipeline / steps ───────────────────────────────── */
+  .steps{counter-reset:s; display:grid; gap:10px}
+  .step{
+    display:grid; grid-template-columns:30px 1fr; gap:14px; align-items:start;
+    padding:13px 15px; border:1px solid var(--line); border-radius:11px; background:var(--panel);
+  }
+  .step::before{
+    counter-increment:s; content:counter(s);
+    width:26px; height:26px; border-radius:7px; display:grid; place-items:center;
+    background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:.78rem;
+  }
+  .step b{display:block; font-size:.92rem; margin-bottom:2px}
+  .step p{margin:0; font-size:.83rem; color:var(--muted)}
+  .step code{font-size:.78rem}
+
+  code{
+    font:.82em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    background:var(--line-soft); border-radius:4px; padding:1.5px 5px; color:var(--ink);
+  }
+
+  /* ── tables ─────────────────────────────────────────── */
+  table{width:100%; border-collapse:collapse; font-size:.85rem}
+  th{
+    text-align:left; font-size:.7rem; text-transform:uppercase; letter-spacing:.07em;
+    color:var(--faint); padding:9px 11px; border-bottom:1px solid var(--line); font-weight:700;
+  }
+  td{padding:10px 11px; border-bottom:1px solid var(--line-soft); vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  td code{white-space:nowrap}
+
+  .note{
+    border-left:3px solid var(--warn); background:var(--warn-bg);
+    border-radius:0 9px 9px 0; padding:12px 15px; margin:16px 0; font-size:.86rem;
+  }
+  .note b{color:var(--warn)}
+
+  .legend{display:flex; flex-wrap:wrap; gap:14px; margin-top:14px; font-size:.76rem; color:var(--muted)}
+  .legend span{display:inline-flex; align-items:center; gap:6px}
+  .swatch{width:22px; height:3px; border-radius:2px; display:inline-block}
+
+  footer{
+    margin-top:50px; padding:26px 0 44px; border-top:1px solid var(--line);
+    color:var(--faint); font-size:.8rem;
+  }
+
+  /* ── svg shared ─────────────────────────────────────── */
+  svg text{font-family:ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif; fill:var(--ink)}
+  svg .t   {font-size:12.5px; font-weight:600}
+  svg .s   {font-size:10.5px; fill:var(--muted); font-weight:400}
+  svg .tiny{font-size:9.5px; fill:var(--faint); font-weight:400}
+  svg .lbl {font-size:9.5px; fill:var(--faint); font-weight:600; letter-spacing:.06em}
+  svg .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10px; fill:var(--muted)}
+  svg .edge{stroke:var(--line); stroke-width:1.6; fill:none}
+  svg .edge-strong{stroke:var(--accent); stroke-width:2; fill:none}
+  svg .edge-dash{stroke:var(--line); stroke-width:1.5; fill:none; stroke-dasharray:4 4}
+  svg .box{fill:var(--panel); stroke:var(--line); stroke-width:1.5}
+  svg .band{fill:var(--line-soft); stroke:none}
+
+  @media (max-width:640px){
+    header{padding:30px 0 26px}
+    header h1{font-size:1.4rem}
+    .panel{padding:15px}
+    section{padding:34px 0 6px}
+  }
+  @media print{
+    nav{display:none} header{background:#1c2e52 !important; -webkit-print-color-adjust:exact}
+    .panel{break-inside:avoid; box-shadow:none}
+    section{padding:18px 0}
+  }
+
+  /* ── added for the structure and report pages ── */
+  .hbtn{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:9px;
+        padding:9px 15px;text-decoration:none;font-size:.86rem;font-weight:600}
+  .hbtn:hover{background:rgba(255,255,255,.22)}
+  .tree{margin:0; font:.8rem/1.65 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:var(--ink);
+        white-space:pre; overflow-x:auto}
+  .step > div{min-width:0}
+  footer code{font-size:.78em}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>HRMS — Report Flow</h1>
+    <p>How every printable report works: one API action for all of them, the report's settings and design kept in the
+       database, its rows from one stored procedure, and the Report Viewer drawing the pages — on a computer or a phone.</p>
+    <p style="margin-top:14px;display:flex;gap:9px;flex-wrap:wrap">
+      <a class="hbtn" href="index.html">← System map</a>
+      <a class="hbtn" href="structure.html">Project structure →</a>
+      <a class="hbtn" href="flowchart.html#report">Flowchart →</a>
+    </p>
+    <div class="stats">
+      <div class="stat"><b>26</b><span>Reports</span></div>
+      <div class="stat"><b>4</b><span>Sub-menus</span></div>
+      <div class="stat"><b>1</b><span>API action</span></div>
+      <div class="stat"><b>0</b><span>Java per report</span></div>
+      <div class="stat"><b>2</b><span>Languages</span></div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#flow">The flow</a>
+    <a href="#stored">Where it is kept</a>
+    <a href="#list">The 26 reports</a>
+    <a href="#design">Designs</a>
+    <a href="#viewer">The viewer</a>
+    <a href="#rules">Rules</a>
+    <a href="#add">Add a report</a>
+    <a href="structure.html" style="color:var(--accent);margin-left:auto">Project structure →</a>
+    <a href="index.html" style="color:var(--accent)">System map →</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="flow">
+  <h2><span class="n">01</span> The flow</h2>
+  <p class="lede">A report screen only knows its filter. Everything else — who may see it, which procedure feeds it,
+     what it looks like — is looked up from the report's code.</p>
+  <div class="panel scroll">
+    <svg viewBox="0 0 1120 430" xml:space="preserve" role="img" aria-label="Report flow from the report screen through the API and the database to the report viewer">
+      <defs>
+        <marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
+        <marker id="rf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--faint)"/></marker>
+      </defs>
+      <!-- screen -->
+      <rect class="box" x="16" y="30" width="250" height="170" rx="12" style="stroke:var(--hr)"/>
+      <text class="lbl" x="32" y="54" style="fill:var(--hr)">1 · REPORT SCREEN</text>
+      <text class="t" x="32" y="78">RptPayslip.vue (one per report)</text>
+      <text class="s" x="32" y="100">its filter: month, branch, employee …</text>
+      <text class="s" x="32" y="120">Preview → useReportScreen().preview(</text>
+      <text class="mono" x="44" y="140">{ PRD_CODE, BR_IDS, EMP_ID },</text>
+      <text class="mono" x="44" y="158">{ FILTER, BRANCH … printed })</text>
+      <text class="s" x="32" y="184">captions: its own CAPTIONS + Language</text>
+      <path class="edge-strong" d="M266,115 H326" marker-end="url(#ra)"/>
+      <text class="tiny" x="296" y="104" text-anchor="middle">POST</text>
+      <!-- api -->
+      <rect class="box" x="330" y="30" width="300" height="250" rx="12" style="stroke:var(--pay)"/>
+      <text class="lbl" x="346" y="54" style="fill:var(--pay)">2 · /api/report/view  (ReportController)</text>
+      <text class="mono" x="346" y="80">body: { RPT_CODE, …filter, PARAMS }</text>
+      <text class="s" x="346" y="106">a  right?    RPT.SPV_REPORT_RIGHT → 403</text>
+      <text class="s" x="346" y="128">b  settings  RPT.SPI_REPORT_RUN</text>
+      <text class="s" x="346" y="146">   design, PROC1..6 + their parameters,</text>
+      <text class="s" x="346" y="164">   titles, header lines, company, user</text>
+      <text class="s" x="346" y="188">c  rows      each PROCn with the filter</text>
+      <text class="s" x="346" y="206">   fields of the same name; US_ID and</text>
+      <text class="s" x="346" y="224">   HOME_BR_ID from the session</text>
+      <text class="s" x="346" y="250">d  answer    { report, data, params }</text>
+      <path class="edge-strong" d="M630,115 H690" marker-end="url(#ra)"/>
+      <path class="edge-dash" d="M690,150 H634" marker-end="url(#rf)"/>
+      <!-- db -->
+      <rect class="box" x="694" y="30" width="410" height="250" rx="12" style="stroke:var(--att)"/>
+      <text class="lbl" x="710" y="54" style="fill:var(--att)">3 · DATABASE</text>
+      <rect class="band" x="710" y="66" width="378" height="62" rx="8"/>
+      <text class="t" x="722" y="88">RPT.REPORT  (Report Settings)</text>
+      <text class="mono" x="722" y="106">RPT_CODE · TITLE · CONTENT (design) · PROC1..6</text>
+      <text class="mono" x="722" y="120">TEXT1..6 · LAYOUT · IS_ACTIVE  (+ RPT.REPORT_STM)</text>
+      <rect class="band" x="710" y="136" width="378" height="44" rx="8"/>
+      <text class="t" x="722" y="156">USP.PERMISSION  menu rpt.* / hrms.rpt*</text>
+      <text class="mono" x="722" y="172">who may View it — the rule's rights</text>
+      <rect class="band" x="710" y="188" width="378" height="76" rx="8"/>
+      <text class="t" x="722" y="208">RPT.SPR_*  — the rows</text>
+      <text class="mono" x="722" y="226">RPT.FN_REPORT_EMPLOYEE · FN_PML · FN_PAY_LINE</text>
+      <text class="mono" x="722" y="242">PAY.FN_PAYROLL_BRANCH_SCOPE (only my branches)</text>
+      <text class="mono" x="722" y="256">reads HR · ATT · PAY · REC · LND · ASS</text>
+      <!-- viewer -->
+      <path class="edge-strong" d="M480,280 V330 H300" marker-end="url(#ra)"/>
+      <text class="tiny" x="420" y="322" text-anchor="middle">the answer</text>
+      <rect class="box" x="16" y="300" width="280" height="112" rx="12" style="stroke:var(--rec)"/>
+      <text class="lbl" x="32" y="324" style="fill:var(--rec)">4 · REPORT VIEWER</text>
+      <text class="s" x="32" y="346">widgets/ReportViewer.vue: logo, photos,</text>
+      <text class="s" x="32" y="364">language added; viewer.load(answer)</text>
+      <text class="s" x="32" y="382">iframe: report-viewer-h88h.onrender.com</text>
+      <text class="s" x="32" y="400">pages · zoom · find · export · print</text>
+      <rect class="box" x="330" y="350" width="774" height="62" rx="12" style="stroke:var(--sys)"/>
+      <text class="t" x="346" y="374">The same answer, anywhere</text>
+      <text class="s" x="346" y="394">HRMS web · any web page with viewer.js · a Vue app (examples/vue) · a Flutter app (flutter/report_viewer) — the viewer is a website</text>
+    </svg>
+  </div>
+  <p class="note"><b>No code per report.</b> <code>/api/report/view</code> knows no report by name. It reads the report's
+     procedures and their parameter names live from SQL Server (<code>sys.parameters</code>), so a new report, or a
+     parameter added to one, needs no Java and no API restart.</p>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="stored">
+  <h2><span class="n">02</span> Where each part is kept</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th style="width:22%">Part</th><th>Where</th><th>Changed on</th></tr></thead>
+      <tbody>
+        <tr><td>Settings</td><td><code>RPT.REPORT</code> — code, titles (EN / KM), header lines TEXT1–6, PROC1–6, layout (scroll / page), on / off;
+          every change in <code>RPT.REPORT_STM</code></td><td>Report Settings screen</td></tr>
+        <tr><td>Design</td><td><code>RPT.REPORT.CONTENT</code> — an HTML page holding the ReportTool design (JSON) and its sample rows</td><td>ReportTool designer → Copy Text → Report Settings</td></tr>
+        <tr><td>Rows</td><td>One <code>RPT.SPR_*</code> procedure per report (<code>DB/03-PROCEDURE/09 RPT.REPORT/03 REPORTS</code>)</td><td>SQL scripts</td></tr>
+        <tr><td>Menu &amp; right</td><td><code>USP.PERMISSION</code> under Reports → 4 sub-menus; granted like the screens its data comes from</td><td>Menus / rules screens, or <code>05-DEPLOY/12 REPORT/004</code></td></tr>
+        <tr><td>Screen</td><td><code>webui/src/modules/Report/Rpt*.vue</code> — its filter, its captions, Preview</td><td>Code</td></tr>
+        <tr><td>Captions</td><td><code>SYSUP.SYSLANGUAGE</code>, a sheet per report menu (English, Khmer)</td><td>Language screen</td></tr>
+        <tr><td>Viewer</td><td>ReportTool → Reportviewer → <code>report-viewer-h88h.onrender.com</code></td><td>Push to GitHub (Render)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="list">
+  <h2><span class="n">03</span> The 26 reports</h2>
+  <p class="lede">Under <b>Reports</b>, in four sub-menus. Each is its own screen and its own procedure.</p>
+  <div class="panel scroll">
+    <table style="min-width:760px">
+      <thead><tr><th style="width:14%">Sub-menu</th><th style="width:20%">Report</th><th style="width:24%">Rows</th><th>What it shows</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="8"><b style="color:var(--hr)">HR</b></td><td>Employee List</td><td><code>SPR_EMPLOYEE_LIST</code></td><td>staff by department: gender, age, position, joined, service, type, phone, NSSF no., status</td></tr>
+        <tr><td>Headcount Summary</td><td><code>SPR_HEADCOUNT</code></td><td>per department: opening, joined, left, closing, gender, turnover %</td></tr>
+        <tr><td>Joiners &amp; Leavers</td><td><code>SPR_EMPLOYEE_MOVEMENT</code></td><td>joiners and leavers between two dates, reason, service</td></tr>
+        <tr><td>Contract Report</td><td><code>SPR_CONTRACT</code></td><td>active, ending within 60 days, on probation, ended; days left, salary</td></tr>
+        <tr><td>Promotion &amp; Demotion</td><td><code>SPR_PROMOTION</code></td><td>from / to position, reason, approval</td></tr>
+        <tr><td>Employee Benefits</td><td><code>SPR_EMPLOYEE_BENEFIT</code></td><td>benefits and allowances on each active contract</td></tr>
+        <tr><td>Birthdays &amp; Anniversaries</td><td><code>SPR_BIRTHDAY</code></td><td>birthdays and work anniversaries of a month</td></tr>
+        <tr><td>Employee ID Card</td><td><code>SPR_EMPLOYEE_CARD</code></td><td>9 ID cards an A4 sheet (54 × 85.6 mm): round photo, names, position, QR of the employee code — working staff only</td></tr>
+        <tr><td rowspan="6"><b style="color:var(--att)">Time &amp; Attendance</b></td><td>Attendance Report</td><td><code>SPR_ATTENDANCE</code></td><td>every day: shift, scans, hours, late / early, OT, status</td></tr>
+        <tr><td>Attendance Summary</td><td><code>SPR_ATTENDANCE_SUMMARY</code></td><td>per employee: scheduled, present, absent, leave, late, missing scans, OT</td></tr>
+        <tr><td>Leave Report</td><td><code>SPR_LEAVE</code></td><td>leave requests in the dates, by type and status</td></tr>
+        <tr><td>Leave Balance</td><td><code>SPR_LEAVE_BALANCE</code></td><td>entitled / used / balance of the year, waiting</td></tr>
+        <tr><td>Clock Log</td><td><code>SPR_CLOCK_LOG</code></td><td>the raw scans: device or added by request</td></tr>
+        <tr><td>Attendance QR by Branch</td><td><code>SPR_BRANCH_QR</code></td><td>an A4 poster per branch with the QR staff scan (branch + LAT / LNG, 100 m)</td></tr>
+        <tr><td rowspan="8"><b style="color:var(--pay)">Payroll</b></td><td>Salary Report</td><td><code>SPR_SALARY</code></td><td>the month's payslips in columns: earnings, deductions, net, paid by</td></tr>
+        <tr><td>Salary Deduction</td><td><code>SPR_SALARY_DEDUCTION</code></td><td>every deduction line by employee</td></tr>
+        <tr><td>Payslip</td><td><code>SPR_PAYSLIP</code></td><td>one payslip a page (A5): earnings beside deductions (tax always shown), net, tax note</td></tr>
+        <tr><td>Salary Payment List</td><td><code>SPR_SALARY_PAYMENT</code></td><td>bank transfer list and cash list with signatures</td></tr>
+        <tr><td>NSSF Contribution</td><td><code>SPR_NSSF</code></td><td>NSSF in riel: wage, band, employee and employer shares</td></tr>
+        <tr><td>Tax on Salary</td><td><code>SPR_SALARY_TAX</code></td><td>residency, base (USD and riel), basis, tax</td></tr>
+        <tr><td>Payroll Cost</td><td><code>SPR_PAYROLL_COST</code></td><td>by department: gross, deductions, net, employer NSSF, company cost</td></tr>
+        <tr><td>Bonus, Advance &amp; Adjustment</td><td><code>SPR_PAYROLL_OTHER</code></td><td>bonuses, salary advances and payroll adjustments of the month</td></tr>
+        <tr><td rowspan="4"><b style="color:var(--rec)">Recruitment, Learning &amp; Assets</b></td><td>Recruitment Pipeline</td><td><code>SPR_RECRUITMENT</code></td><td>candidates by requisition: stage, interviews, counts</td></tr>
+        <tr><td>Training &amp; Certification</td><td><code>SPR_TRAINING</code></td><td>course enrolments and certificates</td></tr>
+        <tr><td>Asset Assignment</td><td><code>SPR_ASSET_ASSIGNMENT</code></td><td>assets handed out, returned or still out</td></tr>
+        <tr><td>Candidate Results</td><td><code>SPR_CANDIDATE_RESULT</code></td><td>everyone who applied, Passed / Failed / On hold: exam, interview and final score</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="design">
+  <h2><span class="n">04</span> Designs</h2>
+  <p class="lede">A design is drawn in the ReportTool designer and kept as text in Report Settings. The HRMS designs are
+     generated from short specs, so all 26 share one look and are rebuilt together.</p>
+  <div class="steps">
+    <div class="step"><div><b>Specs</b><p><code>DB/06-REPORT_DESIGN/specs-more.mjs</code> — per report: columns, groups, totals, sample rows.
+      The menus and captions come from <code>webui/src/modules/Report/catalog.js</code> and each screen's <code>CAPTIONS</code>.</p></div></div>
+    <div class="step"><div><b>Generate</b><p><code>node catalog-sql.mjs</code> → <code>004</code> menus and rights, <code>005</code> captions, <code>006</code> settings.
+      <code>node build.mjs</code> → <code>rpt.*.html</code> (open in the designer) and <code>007</code> (the designs into Report Settings).</p></div></div>
+    <div class="step"><div><b>Deploy</b><p>Run <code>004 → 007</code> (dry run, then commit). <code>007</code> replaces only designs it built itself —
+      a design saved by hand in Report Settings is kept.</p></div></div>
+  </div>
+  <div class="panel" style="margin-top:14px">
+    <table>
+      <thead><tr><th style="width:24%">Look</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Columns</td><td>ReportTool <b>tables</b>, one per band: column heads, rows, group totals, grand total, notes, signatures</td></tr>
+        <tr><td>Languages</td><td>One design, both languages: every caption is <code>Iif(?LANG = 'km', 'ខ្មែរ', 'English')</code>; the screen sends the user's language</td></tr>
+        <tr><td>Fonts</td><td>Khmer OS Battambang (Khmer) and Times New Roman (English, numbers)</td></tr>
+        <tr><td>Page footer</td><td>The page number only (no "Printed by" line)</td></tr>
+        <tr><td>Payslip</td><td>A5 landscape, one per page: earnings beside deductions, net pay band, tax note, signatures</td></tr>
+        <tr><td>ID card</td><td>Three cards per row of data (the engine has no multi-column pages); the look is one SVG picture; the
+          photo is cut round by its own expression</td></tr>
+        <tr><td>QR poster</td><td>A4 per branch, bilingual; a branch without a location gets a red note instead of a QR</td></tr>
+        <tr><td>Pictures</td><td>A row column ending <code>_PHOTO / _IMG / _IMAGE</code> with <code>/images/{crd}/…</code>: the screen fetches it and sends it into the report</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="viewer">
+  <h2><span class="n">05</span> The Report Viewer</h2>
+  <p class="lede">A separate website shown in an iframe. The screen hands it the answer with <code>postMessage</code>
+     (<code>viewer.js</code>); it draws the pages in the browser, so it holds no data of its own.</p>
+  <div class="domains">
+    <div class="dom" style="--c:var(--hr);--cbg:var(--hr-bg)"><span class="code">COMPUTER</span><h4>Full toolbar</h4>
+      <p>Pages, zoom box and slider, fit to width, one page / continuous, export (PDF, Excel, Word, HTML, CSV, image),
+         print, find. Drag the pages with the mouse; Ctrl + wheel or a touchpad pinch zooms; double-click zooms in.</p></div>
+    <div class="dom" style="--c:var(--att);--cbg:var(--att-bg)"><span class="code">PHONE</span><h4>Short toolbar</h4>
+      <p>Under 640 px: pages, find and a ⋮ menu. Pages fit the width; two fingers zoom live; double tap zooms; a long
+         press opens the copy menu.</p></div>
+    <div class="dom" style="--c:var(--rec);--cbg:var(--rec-bg)"><span class="code">APP</span><h4>Files to the app</h4>
+      <p>In a phone app's web view, <code>onFile</code> hands every export and Print (as a PDF) to the app to share or
+         print. Flutter package: <code>Reportviewer/flutter/report_viewer</code>.</p></div>
+    <div class="dom" style="--c:var(--sys);--cbg:var(--sys-bg)"><span class="code">OTHER SYSTEMS</span><h4>Any app can use it</h4>
+      <p>Send <code>{ report, data, params }</code> from any API. Examples: <code>Reportviewer/examples/vue</code>,
+         the README's <code>viewer.js</code> page and ASP.NET controller.</p></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="rules">
+  <h2><span class="n">06</span> Rules that keep it safe</h2>
+  <div class="panel">
+    <table>
+      <tbody>
+        <tr><td style="width:30%"><b>Right</b></td><td>View on the report's menu (by code, or the menu that opens its screen) — else 403</td></tr>
+        <tr><td><b>Only report procedures</b></td><td>A data source must be <code>RPT.SPR_*</code>; Report Settings refuses anything else, and the API checks again</td></tr>
+        <tr><td><b>Who is asking</b></td><td><code>US_ID</code> and <code>HOME_BR_ID</code> always come from the session, whatever the screen sends</td></tr>
+        <tr><td><b>Only my branches</b></td><td>Every report procedure goes through <code>PAY.FN_PAYROLL_BRANCH_SCOPE</code></td></tr>
+        <tr><td><b>Not ready</b></td><td>A report not set up, turned off, not designed or without a data source is refused with a sentence</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════ -->
+<section id="add">
+  <h2><span class="n">07</span> Adding a report</h2>
+  <p class="lede">Five steps, no Java.</p>
+  <div class="steps">
+    <div class="step"><div><b>The procedure</b><p><code>RPT.SPR_X</code> returning the rows; take <code>@US_ID</code> and <code>@HOME_BR_ID</code>.
+      Its parameter names are the filter field names. <code>RPT.FN_REPORT_EMPLOYEE</code> gives the employees of the user's branches.</p></div></div>
+    <div class="step"><div><b>The screen</b><p>Copy the closest <code>RptXxx.vue</code>: keep the filter it needs, write its <code>CAPTIONS</code> and
+      its Preview (what goes to the procedure, what is printed).</p></div></div>
+    <div class="step"><div><b>The menu</b><p>An entry in <code>catalog.js</code>: code, menu, screen, sub-menu, models (rights), procedure, title.</p></div></div>
+    <div class="step"><div><b>The design</b><p>A spec in <code>specs-more.mjs</code> (or draw it in the designer and paste it into Report Settings).</p></div></div>
+    <div class="step"><div><b>Generate and deploy</b><p><code>node catalog-sql.mjs</code>, <code>node build.mjs</code>, then the procedure and
+      <code>004 → 007</code> — dry run first. Build the web app for the new screen.</p></div></div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">Written from the HRMS code (<code>ReportController</code>, <code>RPT.*</code> procedures, <code>webui/src/modules/Report</code>,
+    <code>DB/06-REPORT_DESIGN</code>) and the live Report Settings, 27 Nov 2026.</div>
+</footer>
+
+</body>
+</html>

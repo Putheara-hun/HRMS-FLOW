@@ -215,13 +215,19 @@
       <a href="schema.html" style="color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
          border-radius:9px;padding:9px 15px;text-decoration:none;font-size:.86rem;font-weight:600">
          Field &amp; join reference →</a>
+      <a href="structure.html" style="color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+         border-radius:9px;padding:9px 15px;text-decoration:none;font-size:.86rem;font-weight:600">
+         Project structure →</a>
+      <a href="reports.html" style="color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);
+         border-radius:9px;padding:9px 15px;text-decoration:none;font-size:.86rem;font-weight:600">
+         Report flow →</a>
     </p>
     <div class="stats">
-      <div class="stat"><b>9</b><span>Business domains</span></div>
-      <div class="stat"><b>200</b><span>Tables</span></div>
-      <div class="stat"><b>506</b><span>Foreign keys</span></div>
-      <div class="stat"><b>976</b><span>Procedures</span></div>
-      <div class="stat"><b>78</b><span>Audit twins</span></div>
+      <div class="stat"><b>10</b><span>Business domains</span></div>
+      <div class="stat"><b>219</b><span>Tables</span></div>
+      <div class="stat"><b>556</b><span>Foreign keys</span></div>
+      <div class="stat"><b>1,101</b><span>Procedures</span></div>
+      <div class="stat"><b>85</b><span>Audit twins</span></div>
     </div>
   </div>
 </header>
@@ -243,6 +249,8 @@
     <a href="mobile.html" style="color:var(--accent)">Mobile app →</a>
     <a href="components.html" style="color:var(--accent)">UI components →</a>
     <a href="schema.html" style="color:var(--accent)">Field &amp; join reference →</a>
+    <a href="structure.html" style="color:var(--accent)">Project structure →</a>
+    <a href="reports.html" style="color:var(--accent)">Report flow →</a>
   </div>
 </nav>
 
@@ -250,7 +258,7 @@
 
 <!-- ════════════════════════════════════════════════════ -->
 <section id="domains">
-  <h2><span class="n">01</span> The nine business domains</h2>
+  <h2><span class="n">01</span> The ten business domains</h2>
   <p class="lede">Each domain owns a database schema. Two of them — Company Framework and
      Human Resource — are the ground everything else stands on: almost every other table
      carries a company, a branch and an employee.</p>
@@ -293,7 +301,7 @@
       <h4>Payroll</h4>
       <p>The monthly run and everything that feeds it: rules, tax bands, NSSF bands,
          advances, exchange rates and seniority.</p>
-      <div class="tables">PAYROLL_RUN · PAYROLL_RUN_EMP · PAYROLL_RUN_DTL · PAYROLL_RULE · TAX_SETTING · NSSF_* · PAYROLL_ADJUSTMENT · EXCHANGE_RATE</div>
+      <div class="tables">PAYROLL_RUN · PAYROLL_RUN_EMP · PAYROLL_RUN_DTL · PAYROLL_RULE · TAX_SETTING · NSSF_SETTING · PAYROLL_ADJUSTMENT · BONUS_ENTRY · SALARY_ADVANCE · PAYROLL_RELEASE · EXCHANGE_RATE</div>
     </div>
 
     <div class="dom" style="--c:var(--ass);--cbg:var(--ass-bg)">
@@ -325,9 +333,16 @@
       <div class="tables">COURSE · ENROLLMENT · CERTIFICATION</div>
     </div>
 
+    <div class="dom" style="--c:var(--rec);--cbg:var(--rec-bg)">
+      <span class="code">RPT</span>
+      <h4>Reports</h4>
+      <p>The 26 printable reports: each one's settings and design, and one procedure for its rows. One API action
+         runs them all — see the <a href="reports.html">report flow</a>.</p>
+      <div class="tables">REPORT · REPORT_STM · 26 × SPR_* procedures</div>
+    </div>
+
     <div class="dom" style="--c:var(--sys);--cbg:var(--sys-bg)">
-      <span class="code">USP · DSP · SYSUP · ACC</span>
-      <h4>Platform</h4>
+      <span class="code">USP · DSP · SYSUP · ACC</span>      <h4>Platform</h4>
       <p>Not HR at all, but everything leans on it: users and permissions, the parameter
          and data lists that fill every droplist, screen captions, and currency.</p>
       <div class="tables">USRAC · PERMISSION · PARAMET_LIST · DATA_LIST · SYSLANGUAGE · SEQUENCEMG</div>
@@ -1198,8 +1213,8 @@
 </section>
 
 <footer>
-  <div>Generated from the live HRMS database — 200 tables, 506 foreign keys, 976 stored
-       procedures across 13 schemas. Relationships shown are real foreign keys, not an
+  <div>Generated from the live HRMS database — 219 tables, 556 foreign keys, 1,101 stored
+       procedures across 14 schemas (counted 27 Nov 2026). Relationships shown are real foreign keys, not an
        idealised model.</div>
 </footer>
 
